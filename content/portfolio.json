@@ -16,7 +16,7 @@
     "cv_url": "",
     "photo": "",
     "skills": "Embarcados: ESP32 (ESP-IDF), Arduino, ESP32-S3, FreeRTOS, controle PID, ESP-NOW\nIoT & Redes: LoRaWAN (AU915), ChirpStack, MQTT, ThingsBoard, SNMP, Rádio enlace\nHardware: KiCad, projeto de PCB, SystemVerilog, energia solar\nSoftware: Python, Django, FastAPI, React, TypeScript, PostgreSQL, Docker, Kotlin (Android)\nSistemas Elétricos: Proteção (ANSI 50/51/79), CLP Altus, SCADA, LaTeX",
-    "open_to": "Aberto a estágio, projetos de pesquisa e colaborações em IoT, automação e sistemas elétricos."
+    "open_to": "Aberto a projetos, pesquisa e colaborações em IoT, automação e sistemas elétricos."
   }
 },
 {

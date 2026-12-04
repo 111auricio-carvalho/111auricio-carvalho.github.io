@@ -17,12 +17,12 @@
       </div>
     </div>
 
-    <figure class="scope" aria-label="Osciloscópio decorativo com as três fases de um sistema trifásico">
+    <figure class="scope" aria-label="Animação: sensores em caixas d'água enviam leituras por LoRaWAN até um gateway, um servidor de rede e um dashboard">
       {% if profile.photo %}<img class="portrait" src="{% static profile.photo %}" alt="Foto de {{ profile.name }}">{% endif %}
       <canvas id="scope" width="520" height="300" aria-hidden="true"></canvas>
       <figcaption class="mono">
-        <span><i class="ph ph-a"></i>Fase A</span><span><i class="ph ph-b"></i>Fase B</span><span><i class="ph ph-c"></i>Fase C</span>
-        <span class="muted">60 Hz · 120°</span>
+        <span class="uplink"><i class="led"></i><span id="uplink">aguardando uplink…</span></span>
+        <span class="muted">LoRaWAN · AU915</span>
       </figcaption>
     </figure>
   </div>
