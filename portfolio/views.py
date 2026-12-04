@@ -25,6 +25,7 @@ def home(request):
         timeline.setdefault(entry.get_kind_display(), []).append(entry)
 
     return render(request, "portfolio/home.html", {
+        "planets": _planets(featured, others),
         "featured": featured,
         "others": others,
         "categories": sorted({(p.category, p.get_category_display()) for p in projects}),
@@ -37,6 +38,21 @@ def home(request):
         },
         "language_mix": language_shares(languages, limit=8),
     })
+
+
+def _planets(featured, others):
+    """Distribui os projetos em 3 órbitas: destaques nas duas internas, o resto na externa."""
+    rings = [[], [], []]
+    for i, p in enumerate(featured):
+        rings[i % 2].append(p)
+    rings[2].extend(others)
+    planets = []
+    for orbit, ring in enumerate(rings):
+        for j, p in enumerate(ring):
+            # ângulos espalhados por igual, com um deslocamento por órbita
+            angle = (360 * j / len(ring) + orbit * 47) % 360
+            planets.append({"project": p, "orbit": orbit, "angle": round(angle, 1)})
+    return planets
 
 
 def project_detail(request, slug):

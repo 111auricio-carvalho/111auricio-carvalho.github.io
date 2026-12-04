@@ -66,6 +66,11 @@ class Profile(models.Model):
         return self.name
 
     @property
+    def initials(self):
+        parts = (self.short_name or self.name).split()
+        return (parts[0][0] + (parts[-1][0] if len(parts) > 1 else "")).upper()
+
+    @property
     def github_url(self):
         return f"https://github.com/{self.github_user}"
 

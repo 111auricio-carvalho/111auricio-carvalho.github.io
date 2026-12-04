@@ -3,6 +3,7 @@
 {% block content %}
 
 <section class="hero">
+  <canvas class="stars" aria-hidden="true"></canvas>
   <div class="wrap hero-in">
     <div class="hero-text">
       <p class="eyebrow mono">{{ profile.headline }}</p>
@@ -17,16 +18,28 @@
       </div>
     </div>
 
-    <figure class="scope" aria-label="Animação: sensores em caixas d'água enviam leituras por LoRaWAN até um gateway, um servidor de rede e um dashboard">
-      {% if profile.photo %}<img class="portrait" src="{% static profile.photo %}" alt="Foto de {{ profile.name }}">{% endif %}
-      <canvas id="scope" width="520" height="300" aria-hidden="true"></canvas>
-      <figcaption class="mono">
-        <span class="uplink"><i class="led"></i><span id="uplink">aguardando uplink…</span></span>
-        <span class="muted">LoRaWAN · AU915</span>
-      </figcaption>
-    </figure>
+    <nav class="orbits" aria-label="Projetos em órbita">
+      <svg class="orbit-lines" viewBox="0 0 560 420" preserveAspectRatio="none" aria-hidden="true">
+        <ellipse cx="280" cy="210" rx="128" ry="50"/>
+        <ellipse cx="280" cy="210" rx="198" ry="82"/>
+        <ellipse cx="280" cy="210" rx="270" ry="116"/>
+      </svg>
+      <div class="sun" aria-hidden="true">
+        {% if profile.photo %}<img src="{% static profile.photo %}" alt="">{% else %}<strong>{{ profile.initials }}</strong>{% endif %}
+        <small class="mono">{{ planets|length }} projetos</small>
+      </div>
+      {% for pl in planets %}{% with p=pl.project %}
+      <a class="planet cat-{{ p.category }}{% if p.featured %} planet--big{% endif %}" href="{% url 'project' p.slug %}"
+         data-orbit="{{ pl.orbit }}" data-angle="{{ pl.angle|stringformat:'s' }}">
+        <span class="planet-body">{% include "portfolio/_cat_icon.html" with cat=p.category %}</span>
+        <span class="planet-label">{{ p.title }}</span>
+      </a>
+      {% endwith %}{% endfor %}
+    </nav>
   </div>
+</section>
 
+<section class="overview">
   <div class="wrap">
     <dl class="stats">
       <div><dt>projetos</dt><dd>{{ stats.projects }}</dd></div>
