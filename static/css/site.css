@@ -54,28 +54,8 @@ nav a:hover { color: var(--ink); }
 
 /* Abertura */
 .hero { padding: 52px 0 44px; border-bottom: 1px solid var(--line); }
-.hero-in { display: grid; grid-template-columns: 1fr 1.05fr; gap: 44px; align-items: center; }
+.hero .lede { max-width: 62ch; }
 
-/* Mapa dos projetos: desenho a traço, sem efeitos */
-.orrery { margin: 0; }
-.orbits { position: relative; aspect-ratio: 560 / 420; margin-inline: 7%; }
-.hero { overflow-x: clip; }
-.orbit-lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.orbit-lines ellipse { fill: none; stroke: #bdb7a9; stroke-width: 1; vector-effect: non-scaling-stroke; }
-.orbit-lines ellipse:nth-child(3) { stroke-dasharray: 3 5; }
-.sun { position: absolute; left: 50%; top: 50%; z-index: 4; width: 60px; height: 60px; transform: translate(-50%, -50%);
-  border-radius: 50%; background: var(--ink); color: var(--paper); display: grid; place-items: center; font: 600 1.1rem var(--serif); }
-.planet { position: absolute; width: 0; height: 0; z-index: 3; color: var(--ink); text-decoration: none; }
-.planet-dot { position: absolute; width: 11px; height: 11px; left: -5.5px; top: -5.5px; border-radius: 50%;
-  background: var(--paper); border: 1.5px solid var(--ink); transition: background .15s, border-color .15s; }
-.planet--big .planet-dot { width: 15px; height: 15px; left: -7.5px; top: -7.5px; background: var(--ink); }
-.planet-name { position: absolute; left: 0; top: 10px; transform: translateX(-50%); white-space: nowrap; padding: 0 3px;
-  font: .76rem var(--mono); color: var(--text); background: color-mix(in srgb, var(--paper) 88%, transparent); }
-.planet.is-up .planet-name { top: auto; bottom: 10px; }
-.planet--big .planet-name { font-weight: 500; color: var(--ink); }
-.planet:hover, .planet:focus-visible { z-index: 6; outline: none; }
-.planet:hover .planet-dot, .planet:focus-visible .planet-dot { background: var(--accent); border-color: var(--accent); }
-.planet:hover .planet-name, .planet:focus-visible .planet-name { color: var(--accent); text-decoration: underline; }
 figcaption { font: italic .88rem/1.5 var(--serif); color: var(--muted); margin-top: 10px; }
 
 /* Seções */
@@ -83,24 +63,34 @@ figcaption { font: italic .88rem/1.5 var(--serif); color: var(--muted); margin-t
 .section--alt { background: var(--soft); border-block: 1px solid var(--line); }
 .section-head { max-width: 62ch; margin-bottom: 20px; }
 
-/* Projetos principais */
-.feature { display: grid; grid-template-columns: 1.1fr 1fr; gap: 44px; padding: 40px 0; border-top: 1px solid var(--line); align-items: start; }
-.feature--text { grid-template-columns: minmax(0, 72ch); }
-.feature-media img { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; background: #fff; border: 1px solid var(--line); padding: 10px; }
-.feature h3 { font-size: 1.75rem; margin: 0 0 4px; }
-.feature h3 a { color: var(--ink); text-decoration: none; }
-.feature h3 a:hover { text-decoration: underline; }
-.tagline { font: italic 1.12rem/1.45 var(--serif); color: var(--text); margin-bottom: .9em; }
-.stack { font: .82rem/1.6 var(--mono); color: var(--muted); }
+/* Índice de projetos: tabela de caderno, com prévia ao lado */
+.index { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 48px; align-items: start; }
+.index-table { width: 100%; border-collapse: collapse; border-top: 1.5px solid var(--ink); }
+.index-table th { text-align: left; padding: 10px 12px 8px 0; font: 500 .72rem var(--mono); text-transform: uppercase;
+  letter-spacing: .06em; color: var(--muted); border-bottom: 1px solid var(--ink); }
+.index-table td { padding: 15px 12px 15px 0; border-bottom: 1px solid var(--line); vertical-align: baseline; }
+.index-table tbody tr { transition: background .12s; }
+.index-table tbody tr.is-active { background: var(--soft); }
+.index-n, .index-year, .index-area { font: .8rem/1.5 var(--mono); color: var(--muted); }
+.index-n, .index-year { white-space: nowrap; }
+.index-area { width: 9.5em; }
+.index-n { padding-left: 8px !important; width: 3.2em; }
+.index-name a { font: 600 1.08rem var(--serif); color: var(--ink); text-decoration: none; margin-right: 8px; }
+.index-name a:hover, .index-name a:focus-visible { color: var(--accent); text-decoration: underline; }
+.index-name a::after { content: ""; position: absolute; inset: 0; }   /* a linha inteira é clicável */
+.index-table tbody tr { position: relative; }
+.index-tagline { display: block; margin-top: 2px; font-size: .9rem; color: var(--muted); line-height: 1.45; }
+.index-table .state { margin: 0; white-space: nowrap; }
 
-/* Lista dos outros trabalhos */
-.list-title { font-size: 1.3rem; margin: 56px 0 10px; }
-.worklist { list-style: none; padding: 0; margin: 0; border-top: 1.5px solid var(--ink); }
-.worklist li { display: grid; grid-template-columns: 110px 1fr auto; gap: 20px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--line); }
-.worklist-year, .worklist-code { font: .8rem var(--mono); color: var(--muted); }
-.worklist-name { font-weight: 600; color: var(--ink); text-decoration: none; margin-right: 10px; }
-.worklist-name:hover { text-decoration: underline; }
-.worklist-desc { color: var(--muted); }
+.index-preview { position: sticky; top: 24px; }
+.preview-card { display: none; }
+.preview-card.is-active { display: block; }
+.preview-card img, .preview-blank { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; background: #fff; border: 1px solid var(--line); padding: 8px; }
+.preview-blank { display: grid; place-items: center; padding: 0; font: 600 3.4rem var(--serif); color: var(--line);
+  background: repeating-linear-gradient(0deg, transparent 0 23px, #efece4 23px 24px), #fff; }
+.preview-title { font: 600 1.05rem var(--serif); color: var(--ink); margin: 14px 0 4px; }
+.preview-text { font-size: .9rem; line-height: 1.55; margin: 0 0 8px; }
+.preview-stack { font: .76rem/1.6 var(--mono); color: var(--muted); margin: 0; }
 
 /* Sobre */
 .two-col { display: grid; grid-template-columns: 1.1fr 1fr; gap: 64px; }
@@ -139,9 +129,6 @@ figcaption { font: italic .88rem/1.5 var(--serif); color: var(--muted); margin-t
 /* Editor: faixa de pré-visualização e marcas de rascunho */
 .preview-bar { background: #fff4d6; border-bottom: 1px solid #e8d39a; font-size: .88rem; padding: 8px 24px; display: flex; flex-wrap: wrap; gap: 6px 18px; }
 .draft { display: inline-block; margin: 0 8px 0 0; padding: 0 7px; border-radius: 3px; background: #fff4d6; color: #7a5a00; border: 1px dashed #c9a640; font: .74rem var(--mono); }
-.worklist-name + .draft { margin-left: -2px; }
-.sun--photo { overflow: hidden; width: 74px; height: 74px; border: 3px solid var(--paper); box-shadow: 0 0 0 1px var(--ink); }
-.sun--photo img { width: 100%; height: 100%; object-fit: cover; }
 
 /* Notas (blog) */
 .narrow { width: min(720px, 100% - 48px); }
@@ -188,20 +175,22 @@ figcaption { font: italic .88rem/1.5 var(--serif); color: var(--muted); margin-t
 .rich iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; }
 
 @media (max-width: 900px) {
-  .hero-in, .feature, .two-col, .project-body { grid-template-columns: 1fr; }
-  .hero-in { gap: 28px; }
-  .orrery { max-width: 560px; }
-  .feature { gap: 22px; }
+  .two-col, .project-body { grid-template-columns: 1fr; }
+  .index { grid-template-columns: 1fr; }
+  .index-preview { display: none; }
 }
 @media (max-width: 620px) {
   body { font-size: 16px; }
   nav { gap: 16px; }
-  .worklist li { grid-template-columns: 1fr; gap: 2px; }
+  .index-table thead, .index-area, .index-year { display: none; }
+  .index-table tr { display: grid; grid-template-columns: 2.6em 1fr; }
+  .index-table td { border-bottom: 0; }
+  .index-table tbody tr { border-bottom: 1px solid var(--line); }
+  .index-table td:last-child { grid-column: 2; padding-top: 0; }
   .timeline { grid-template-columns: 1fr; }
   .postitem { grid-template-columns: 1fr; gap: 12px; }
   .postitem-cover img { width: 100%; }
   .rich figure.image-style-align-left, .rich figure.image-style-align-right { float: none; max-width: 100%; margin: 1.4em 0; }
-  .planet-name { font-size: .68rem; }
   .section { padding: 56px 0; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

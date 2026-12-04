@@ -1,10 +1,10 @@
 {% extends "base.html" %}
 {% load static %}
-{% block og_image %}{% with c=featured.0.cover %}{% if c %}<meta property="og:image" content="{{ site_url }}{{ c.url }}">{% endif %}{% endwith %}{% endblock %}
+{% block og_image %}{% if og_cover %}<meta property="og:image" content="{{ site_url }}{{ og_cover.url }}">{% endif %}{% endblock %}
 {% block content %}
 
 <section class="hero">
-  <div class="wrap hero-in">
+  <div class="wrap">
     <div class="hero-text">
       <p class="kicker">{{ profile.headline }}</p>
       <h1>{{ profile.name }}</h1>
@@ -18,73 +18,48 @@
         {% if profile.email %}<a href="mailto:{{ profile.email }}">{{ profile.email }}</a>{% endif %}
       </p>
     </div>
-
-    <figure class="orrery">
-      <div class="orbits" aria-label="Mapa dos projetos">
-        <svg class="orbit-lines" viewBox="0 0 560 420" preserveAspectRatio="none" aria-hidden="true">
-          <ellipse cx="280" cy="210" rx="104" ry="64"/>
-          <ellipse cx="280" cy="210" rx="170" ry="108"/>
-          <ellipse cx="280" cy="210" rx="236" ry="152"/>
-        </svg>
-        <div class="sun{% if profile.photo %} sun--photo{% endif %}" aria-hidden="true">{% if profile.photo %}<img src="{{ profile.photo.url }}" alt="">{% else %}{{ profile.initials }}{% endif %}</div>
-        {% for pl in planets %}{% with p=pl.project %}
-        <a class="planet{% if p.featured %} planet--big{% endif %}" href="{% url 'project' p.slug %}"
-           data-orbit="{{ pl.orbit }}" data-angle="{{ pl.angle|stringformat:'s' }}">
-          <span class="planet-dot" aria-hidden="true"></span><span class="planet-name">{{ p.title }}</span>
-        </a>
-        {% endwith %}{% endfor %}
-      </div>
-      <figcaption>Fig. 1: cada projeto em órbita. Os de dentro são os principais. Clique em um deles para abrir.</figcaption>
-    </figure>
   </div>
 </section>
 
-<section id="projetos" class="section">
+<section id="projetos" class="section index-section">
   <div class="wrap">
     <header class="section-head">
-      <h2>Projetos</h2>
-      <p class="muted">Quase todos os repositórios são privados. Aqui está o que cada projeto faz, como foi feito e em que pé está.</p>
+      <h2>Índice de projetos</h2>
+      <p class="muted">Quase todos os repositórios são privados. Cada página conta o que o projeto faz, como foi feito e em que pé está.</p>
     </header>
 
-    {% for p in featured %}
-    <article class="feature{% if not p.cover %} feature--text{% endif %}">
-      {% if p.cover %}
-      <a class="feature-media" href="{% url 'project' p.slug %}">
-        <img src="{{ p.cover.url }}" alt="{{ p.title }}" loading="lazy">
-      </a>
-      {% endif %}
-      <div class="feature-body">
-        <p class="meta">{% if not p.published %}<span class="draft">oculto</span>{% endif %}<span class="state state-{{ p.status }}">{{ p.get_status_display|lower }}</span> {{ p.period }}{% if p.context %}, {{ p.context }}{% endif %}</p>
-        <h3><a href="{% url 'project' p.slug %}">{{ p.title }}</a></h3>
-        <p class="tagline">{{ p.tagline }}</p>
-        <p>{{ p.summary|linebreaks|striptags|truncatewords:60 }}</p>
-        <p class="stack">{{ p.stack_list|join:", " }}</p>
-        <p class="links small">
-          <a href="{% url 'project' p.slug %}">Ler mais</a>
-          {% if p.demo_url %}<a href="{{ p.demo_url }}" rel="noopener">Site</a>{% endif %}
-          {% if p.download_url %}<a href="{{ p.download_url }}" rel="noopener">Baixar o APK</a>{% endif %}
-          {% for r in p.public_repos %}<a href="{{ r.html_url }}" rel="noopener">Código</a>{% endfor %}
-          {% if not p.public_repos and p.private_count %}<span class="muted">código privado</span>{% endif %}
-        </p>
-      </div>
-    </article>
-    {% endfor %}
+    <div class="index">
+      <table class="index-table">
+        <thead>
+          <tr><th scope="col">Nº</th><th scope="col">Projeto</th><th scope="col">Área</th><th scope="col">Ano</th><th scope="col">Situação</th></tr>
+        </thead>
+        <tbody>
+          {% for p in projects %}
+          <tr data-preview="{{ forloop.counter0 }}"{% if forloop.first %} class="is-active"{% endif %}>
+            <td class="index-n">{{ forloop.counter|stringformat:"02d" }}</td>
+            <td class="index-name">
+              <a href="{% url 'project' p.slug %}">{{ p.title }}</a>{% if not p.published %}<span class="draft">oculto</span>{% endif %}
+              <span class="index-tagline">{{ p.tagline }}</span>
+            </td>
+            <td class="index-area">{{ p.get_category_display }}</td>
+            <td class="index-year">{{ p.period }}</td>
+            <td><span class="state state-{{ p.status }}">{{ p.get_status_display|lower }}</span></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
 
-    {% if others %}
-    <h3 class="list-title">Outros trabalhos</h3>
-    <ul class="worklist">
-      {% for p in others %}
-      <li>
-        <span class="worklist-year">{{ p.period|default:"" }}</span>
-        <div>
-          <a class="worklist-name" href="{% url 'project' p.slug %}">{{ p.title }}</a>{% if not p.published %}<span class="draft">oculto</span>{% endif %}
-          <span class="worklist-desc">{{ p.tagline }}</span>
+      <aside class="index-preview" aria-hidden="true">
+        {% for p in projects %}
+        <div class="preview-card{% if forloop.first %} is-active{% endif %}" data-preview="{{ forloop.counter0 }}">
+          {% if p.cover %}<img src="{{ p.cover.url }}" alt="" loading="lazy">{% else %}<div class="preview-blank">{{ forloop.counter|stringformat:"02d" }}</div>{% endif %}
+          <p class="preview-title">{{ p.title }}</p>
+          <p class="preview-text">{{ p.summary|striptags|truncatewords:34 }}</p>
+          {% if p.stack_list %}<p class="preview-stack">{{ p.stack_list|join:", " }}</p>{% endif %}
         </div>
-        <span class="worklist-code">{% if p.public_repos %}<a href="{{ p.public_repos.0.html_url }}" rel="noopener">código</a>{% else %}privado{% endif %}</span>
-      </li>
-      {% endfor %}
-    </ul>
-    {% endif %}
+        {% endfor %}
+      </aside>
+    </div>
   </div>
 </section>
 

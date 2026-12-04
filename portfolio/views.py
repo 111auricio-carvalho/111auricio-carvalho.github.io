@@ -24,35 +24,17 @@ def _posts(request=None):
 
 def home(request):
     projects = list(_projects(request))
-    featured = [p for p in projects if p.featured]
-    others = [p for p in projects if not p.featured]
 
     timeline = OrderedDict()
     for entry in TimelineEntry.objects.all():
         timeline.setdefault(entry.get_kind_display(), []).append(entry)
 
     return render(request, "portfolio/home.html", {
-        "planets": _planets(featured, others),
-        "featured": featured,
-        "others": others,
+        "projects": projects,
+        "og_cover": next((p.cover for p in projects if p.cover), None),
         "posts": _posts(request)[:3],
         "timeline": timeline,
     })
-
-
-def _planets(featured, others):
-    """Distribui os projetos em 3 órbitas: destaques nas duas internas, o resto na externa."""
-    rings = [[], [], []]
-    for i, p in enumerate(featured):
-        rings[i % 2].append(p)
-    rings[2].extend(others)
-    planets = []
-    for orbit, ring in enumerate(rings):
-        for j, p in enumerate(ring):
-            # ângulos espalhados por igual, com um deslocamento por órbita
-            angle = (360 * j / len(ring) + orbit * 47) % 360
-            planets.append({"project": p, "orbit": orbit, "angle": round(angle, 1)})
-    return planets
 
 
 def project_detail(request, slug):
