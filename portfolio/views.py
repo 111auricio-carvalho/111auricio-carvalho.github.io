@@ -1,3 +1,4 @@
+import re
 from collections import OrderedDict
 
 from django.conf import settings
@@ -29,8 +30,24 @@ def home(request):
     for entry in TimelineEntry.objects.all():
         timeline.setdefault(entry.get_kind_display(), []).append(entry)
 
+    # filtros do índice: só as áreas que têm projeto, na ordem do cadastro
+    areas = OrderedDict()
+    for p in projects:
+        label = p.get_category_display()
+        areas.setdefault(p.category, {"key": p.category, "label": label, "count": 0})["count"] += 1
+
+    years = sorted({int(y) for p in projects for y in re.findall(r"\b(?:19|20)\d{2}\b", p.period)})
+
     return render(request, "portfolio/home.html", {
         "projects": projects,
+        "featured": [p for p in projects if p.featured],
+        "areas": list(areas.values()),
+        "stats": {
+            "projects": len(projects),
+            "areas": len(areas),
+            "since": years[0] if years else None,
+            "active": sum(p.status == Project.Status.DEV for p in projects),
+        },
         "og_cover": next((p.cover for p in projects if p.cover), None),
         "posts": _posts(request)[:3],
         "timeline": timeline,

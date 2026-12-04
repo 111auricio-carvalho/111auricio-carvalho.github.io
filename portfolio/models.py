@@ -169,6 +169,16 @@ class Project(models.Model):
     def is_visible(self):
         return self.published
 
+    def slides(self):
+        """Capa e fotos da galeria, na ordem, para o carrossel."""
+        items = []
+        if self.cover:
+            items.append({"url": self.cover.url, "caption": self.title})
+        for img in self.images.all():
+            if not (self.cover and img.image.name == self.cover.name):
+                items.append({"url": img.image.url, "caption": img.caption})
+        return items
+
     def highlights_list(self):
         return [h.strip() for h in self.highlights.splitlines() if h.strip()]
 

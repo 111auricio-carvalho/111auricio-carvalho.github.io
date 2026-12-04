@@ -1,0 +1,24 @@
+{# Carrossel de fotos do projeto; sem fotos, mostra o desenho da área. #}
+{% with slides=p.slides %}
+<div class="viewer{% if not slides %} viewer--art{% endif %}"{% if slides|length > 1 %} data-carousel{% endif %}>
+  <div class="viewer-stage">
+    {% for s in slides %}
+    <figure class="viewer-slide{% if forloop.first %} is-active{% endif %}">
+      <img src="{{ s.url }}" alt="{{ s.caption }}" loading="lazy">
+      <figcaption>{{ s.caption }}</figcaption>
+    </figure>
+    {% empty %}
+    <div class="viewer-slide is-active">{% include "portfolio/_cat_art.html" %}</div>
+    {% endfor %}
+  </div>
+  <div class="viewer-bar">
+    <span class="viewer-caption">{% if slides %}{{ slides.0.caption }}{% else %}{{ p.get_category_display }}{% endif %}</span>
+    {% if slides|length > 1 %}
+    <span class="viewer-count"><b>1</b>/{{ slides|length }}</span>
+    <button type="button" class="viewer-btn" data-step="-1" aria-label="Foto anterior">‹</button>
+    <button type="button" class="viewer-btn" data-step="1" aria-label="Próxima foto">›</button>
+    {% endif %}
+    {% if slides %}<button type="button" class="viewer-btn" data-zoom aria-label="Ver em tela cheia">⤢</button>{% endif %}
+  </div>
+</div>
+{% endwith %}

@@ -10,7 +10,7 @@
 <article class="project">
   <header class="wrap project-head">
     <a class="back" href="{% url 'home' %}#projetos">← Projetos</a>
-    <p class="meta">{% if not project.published %}<span class="draft">oculto</span>{% endif %}<span class="state state-{{ project.status }}">{{ project.get_status_display|lower }}</span> {{ project.period }}{% if project.context %}, {{ project.context }}{% endif %}</p>
+    <p class="meta">{% if not project.published %}<span class="draft">oculto</span>{% endif %}<span class="state state-{{ project.status }}">{{ project.get_status_display|lower }}</span><span class="area area--{{ project.category }}">{{ project.get_category_display }}</span><span>{{ project.period }}</span></p>
     <h1>{{ project.title }}</h1>
     <p class="lede">{{ project.tagline }}</p>
   </header>
@@ -24,7 +24,7 @@
       {% if project.body %}{{ project.body|safe }}{% else %}{{ project.summary|linebreaks }}{% endif %}
       {% if project.highlights_list %}
       <h2>Detalhes</h2>
-      <ul>{% for h in project.highlights_list %}<li>{{ h }}</li>{% endfor %}</ul>
+      <ul class="ticks">{% for h in project.highlights_list %}<li>{{ h }}</li>{% endfor %}</ul>
       {% endif %}
       {% if posts %}
       <h2>Notas sobre este projeto</h2>
@@ -38,7 +38,7 @@
         {% if project.period %}<tr><th>Período</th><td>{{ project.period }}</td></tr>{% endif %}
         {% if project.context %}<tr><th>Contexto</th><td>{{ project.context }}</td></tr>{% endif %}
         <tr><th>Situação</th><td>{{ project.get_status_display }}</td></tr>
-        {% if project.stack %}<tr><th>Tecnologias</th><td>{{ project.stack_list|join:", " }}</td></tr>{% endif %}
+        {% if project.stack %}<tr><th>Tecnologias</th><td><ul class="chips chips--small">{% for t in project.stack_list %}<li>{{ t }}</li>{% endfor %}</ul></td></tr>{% endif %}
         <tr><th>Código</th><td>
           {% for r in project.repos %}
             {% if r.is_private %}<span class="mono">{{ r.name }}</span> <span class="muted">(privado)</span>{% else %}<a class="mono" href="{{ r.html_url }}" rel="noopener">{{ r.name }}</a>{% endif %}{% if not forloop.last %}<br>{% endif %}
@@ -46,9 +46,9 @@
         </td></tr>
       </table>
       {% if project.demo_url or project.download_url %}
-      <p class="links small">
-        {% if project.demo_url %}<a href="{{ project.demo_url }}" rel="noopener">Abrir o site</a>{% endif %}
-        {% if project.download_url %}<a href="{{ project.download_url }}" rel="noopener">Baixar o APK</a>{% endif %}
+      <p class="actions actions--small">
+        {% if project.demo_url %}<a class="btn btn--solid" href="{{ project.demo_url }}" rel="noopener">Abrir o site ↗</a>{% endif %}
+        {% if project.download_url %}<a class="btn btn--solid" href="{{ project.download_url }}" rel="noopener">Baixar o APK ↗</a>{% endif %}
       </p>
       {% endif %}
     </aside>

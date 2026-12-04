@@ -4,44 +4,108 @@
 {% block content %}
 
 <section class="hero">
-  <div class="wrap">
-    <div class="hero-text">
-      <p class="kicker">{{ profile.headline }}</p>
+  <div class="hero-grid" aria-hidden="true"></div>
+  <div class="wrap hero-in">
+    <div class="hero-text reveal">
+      <p class="kicker"><span class="kicker-dot"></span>{{ profile.headline }}</p>
       <h1>{{ profile.name }}</h1>
       <p class="lede">{{ profile.intro }}</p>
-      <p class="links">
-        <a href="#projetos">Ver projetos</a>
-        <a href="{{ profile.github_url }}" rel="noopener">GitHub</a>
-        {% if profile.linkedin_url %}<a href="{{ profile.linkedin_url }}" rel="noopener">LinkedIn</a>{% endif %}
-        {% if profile.lattes_url %}<a href="{{ profile.lattes_url }}" rel="noopener">Lattes</a>{% endif %}
-        {% if profile.cv %}<a href="{{ profile.cv.url }}">Currículo (PDF)</a>{% endif %}
-        {% if profile.email %}<a href="mailto:{{ profile.email }}">{{ profile.email }}</a>{% endif %}
+      <p class="actions">
+        <a class="btn btn--solid" href="#destaques">Ver projetos</a>
+        <a class="btn" href="{{ profile.github_url }}" rel="noopener">GitHub ↗</a>
+        {% if profile.linkedin_url %}<a class="btn" href="{{ profile.linkedin_url }}" rel="noopener">LinkedIn ↗</a>{% endif %}
+        {% if profile.lattes_url %}<a class="btn" href="{{ profile.lattes_url }}" rel="noopener">Lattes ↗</a>{% endif %}
+        {% if profile.cv %}<a class="btn" href="{{ profile.cv.url }}">Currículo (PDF)</a>{% endif %}
+        <a class="btn btn--ghost" href="#contato">Contato</a>
       </p>
     </div>
+
+    <aside class="stamp reveal" aria-label="Resumo">
+      <div class="stamp-photo">{% if profile.photo %}<img src="{{ profile.photo.url }}" alt="{{ profile.name }}">{% else %}<span>{{ profile.initials }}</span>{% endif %}</div>
+      <dl class="stamp-grid">
+        <div class="stamp-wide"><dt>Autor</dt><dd>{{ profile.name }}</dd></div>
+        <div class="stamp-wide"><dt>Formação</dt><dd>{{ profile.headline }}</dd></div>
+        <div><dt>Projetos</dt><dd class="stamp-num">{{ stats.projects|stringformat:"02d" }}</dd></div>
+        <div><dt>Áreas</dt><dd class="stamp-num">{{ stats.areas|stringformat:"02d" }}</dd></div>
+        <div><dt>Em andamento</dt><dd class="stamp-num">{{ stats.active|stringformat:"02d" }}</dd></div>
+        <div><dt>Desde</dt><dd class="stamp-num">{{ stats.since|default:"—" }}</dd></div>
+        <div class="stamp-wide stamp-foot"><dt>Folha</dt><dd>Portfólio · rev. {% now "m/Y" %}</dd></div>
+      </dl>
+    </aside>
   </div>
 </section>
 
-<section id="projetos" class="section index-section">
+{% if featured %}
+<section id="destaques" class="section">
   <div class="wrap">
-    <header class="section-head">
-      <h2>Índice de projetos</h2>
-      <p class="muted">Quase todos os repositórios são privados. Cada página conta o que o projeto faz, como foi feito e em que pé está.</p>
+    <header class="section-head reveal">
+      <p class="eyebrow">01 · Destaques</p>
+      <h2>Projetos principais</h2>
+      <p class="muted">Quase todos os repositórios são privados. Aqui está o que cada projeto faz, como foi feito e em que pé está.</p>
     </header>
 
-    <div class="index">
+    {% for p in featured %}
+    <article class="card reveal">
+      {% include "portfolio/_carousel.html" %}
+      <div class="card-body">
+        <p class="card-meta">
+          <span class="state state-{{ p.status }}">{{ p.get_status_display|lower }}</span>
+          <span class="area area--{{ p.category }}">{{ p.get_category_display }}</span>
+          {% if not p.published %}<span class="draft">oculto</span>{% endif %}
+        </p>
+        <h3><a href="{% url 'project' p.slug %}">{{ p.title }}</a></h3>
+        <p class="tagline">{{ p.tagline }}</p>
+        <p class="card-summary">{{ p.summary|striptags|truncatewords:48 }}</p>
+        {% if p.highlights_list %}
+        <ul class="ticks">{% for h in p.highlights_list|slice:":3" %}<li>{{ h }}</li>{% endfor %}</ul>
+        {% endif %}
+        <dl class="facts">
+          {% if p.role %}<div><dt>Papel</dt><dd>{{ p.role }}</dd></div>{% endif %}
+          {% if p.period %}<div><dt>Período</dt><dd>{{ p.period }}</dd></div>{% endif %}
+          {% if p.context %}<div><dt>Contexto</dt><dd>{{ p.context }}</dd></div>{% endif %}
+        </dl>
+        {% if p.stack_list %}<ul class="chips">{% for t in p.stack_list %}<li>{{ t }}</li>{% endfor %}</ul>{% endif %}
+        <p class="actions actions--small">
+          <a class="btn btn--solid" href="{% url 'project' p.slug %}">Ler sobre o projeto →</a>
+          {% if p.demo_url %}<a class="btn" href="{{ p.demo_url }}" rel="noopener">Abrir o site ↗</a>{% endif %}
+          {% if p.download_url %}<a class="btn" href="{{ p.download_url }}" rel="noopener">Baixar o APK ↗</a>{% endif %}
+          {% for r in p.public_repos %}<a class="btn" href="{{ r.html_url }}" rel="noopener">Código ↗</a>{% endfor %}
+          {% if not p.public_repos and p.private_count %}<span class="lock">código privado</span>{% endif %}
+        </p>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<section id="projetos" class="section section--grid">
+  <div class="wrap">
+    <header class="section-head reveal">
+      <p class="eyebrow">02 · Índice</p>
+      <h2>Todos os projetos</h2>
+      <p class="muted">Do TCC aos trabalhos de disciplina. Passe o mouse para ver um resumo ou filtre por área.</p>
+    </header>
+
+    <div class="filters reveal" role="group" aria-label="Filtrar por área">
+      <button type="button" class="filter is-on" data-filter="" aria-pressed="true">Todos <span>{{ projects|length }}</span></button>
+      {% for a in areas %}<button type="button" class="filter" data-filter="{{ a.key }}" aria-pressed="false">{{ a.label }} <span>{{ a.count }}</span></button>{% endfor %}
+    </div>
+
+    <div class="index reveal">
       <table class="index-table">
         <thead>
           <tr><th scope="col">Nº</th><th scope="col">Projeto</th><th scope="col">Área</th><th scope="col">Ano</th><th scope="col">Situação</th></tr>
         </thead>
         <tbody>
           {% for p in projects %}
-          <tr data-preview="{{ forloop.counter0 }}"{% if forloop.first %} class="is-active"{% endif %}>
+          <tr data-preview="{{ forloop.counter0 }}" data-area="{{ p.category }}"{% if forloop.first %} class="is-active"{% endif %}>
             <td class="index-n">{{ forloop.counter|stringformat:"02d" }}</td>
             <td class="index-name">
               <a href="{% url 'project' p.slug %}">{{ p.title }}</a>{% if not p.published %}<span class="draft">oculto</span>{% endif %}
               <span class="index-tagline">{{ p.tagline }}</span>
             </td>
-            <td class="index-area">{{ p.get_category_display }}</td>
+            <td class="index-area"><span class="area-dot area--{{ p.category }}"></span>{{ p.get_category_display }}</td>
             <td class="index-year">{{ p.period }}</td>
             <td><span class="state state-{{ p.status }}">{{ p.get_status_display|lower }}</span></td>
           </tr>
@@ -52,10 +116,13 @@
       <aside class="index-preview" aria-hidden="true">
         {% for p in projects %}
         <div class="preview-card{% if forloop.first %} is-active{% endif %}" data-preview="{{ forloop.counter0 }}">
-          {% if p.cover %}<img src="{{ p.cover.url }}" alt="" loading="lazy">{% else %}<div class="preview-blank">{{ forloop.counter|stringformat:"02d" }}</div>{% endif %}
-          <p class="preview-title">{{ p.title }}</p>
-          <p class="preview-text">{{ p.summary|striptags|truncatewords:34 }}</p>
-          {% if p.stack_list %}<p class="preview-stack">{{ p.stack_list|join:", " }}</p>{% endif %}
+          <div class="preview-media">{% if p.cover %}<img src="{{ p.cover.url }}" alt="" loading="lazy">{% else %}{% include "portfolio/_cat_art.html" %}{% endif %}</div>
+          <div class="preview-body">
+            <p class="preview-n">{{ forloop.counter|stringformat:"02d" }} · {{ p.get_category_display }}</p>
+            <p class="preview-title">{{ p.title }}</p>
+            <p class="preview-text">{{ p.summary|striptags|truncatewords:30 }}</p>
+            {% if p.stack_list %}<ul class="chips chips--small">{% for t in p.stack_list|slice:":6" %}<li>{{ t }}</li>{% endfor %}</ul>{% endif %}
+          </div>
         </div>
         {% endfor %}
       </aside>
@@ -67,7 +134,7 @@
 <section id="notas" class="section section--notes">
   <div class="wrap">
     <header class="section-head section-head--row">
-      <h2>Notas</h2>
+      <div><p class="eyebrow">Caderno</p><h2>Notas</h2></div>
       <a href="{% url 'posts' %}">Todas as notas →</a>
     </header>
     <ul class="postlist">
@@ -80,6 +147,7 @@
 <section id="sobre" class="section section--alt">
   <div class="wrap two-col">
     <div>
+      <p class="eyebrow">03 · Trajetória</p>
       <h2>Sobre</h2>
       <p>{{ profile.about }}</p>
       {% for kind, entries in timeline.items %}
@@ -93,20 +161,22 @@
       {% endfor %}
     </div>
     <div>
+      <p class="eyebrow">Ferramentas</p>
       <h2>Com o que trabalho</h2>
       <dl class="skills">
         {% for g in profile.skill_groups %}
         <dt>{{ g.title }}</dt>
-        <dd>{{ g.items|join:", " }}</dd>
+        <dd><ul class="chips">{% for t in g.items %}<li>{{ t }}</li>{% endfor %}</ul></dd>
         {% endfor %}
       </dl>
     </div>
   </div>
 </section>
 
-<section id="contato" class="section">
+<section id="contato" class="section section--contact">
   <div class="wrap contact">
-    <h2>Contato</h2>
+    <p class="eyebrow">04 · Contato</p>
+    <h2>Vamos conversar</h2>
     <p>{{ profile.open_to }}</p>
     <p class="links">
       {% if profile.email %}<a href="mailto:{{ profile.email }}">{{ profile.email }}</a> <button class="copy" type="button" data-copy="{{ profile.email }}">copiar</button>{% endif %}

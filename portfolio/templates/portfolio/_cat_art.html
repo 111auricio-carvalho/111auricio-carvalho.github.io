@@ -1,0 +1,50 @@
+{# Desenho a traço por área, usado quando o projeto não tem foto. #}
+<svg class="cat-art cat-art--{{ p.category }}" viewBox="0 0 400 300" role="img" aria-label="{{ p.get_category_display }}">
+  {% if p.category == "iot" %}
+  <rect x="60" y="110" width="110" height="140" rx="6"/>
+  <path class="fill" d="M64 178h102v68H64z"/>
+  <path d="M60 178h110" class="dash"/>
+  <path d="M115 110V70h120"/>
+  <rect x="235" y="52" width="70" height="44" rx="4"/>
+  <path d="M290 52V22"/>
+  <path class="wave" d="M302 30a16 16 0 0 1 0 22M310 22a28 28 0 0 1 0 38M318 14a40 40 0 0 1 0 54"/>
+  <text x="245" y="80">nó</text>
+  <text x="74" y="200">nível</text>
+  {% elif p.category == "software" %}
+  <rect x="50" y="40" width="300" height="220" rx="8"/>
+  <path d="M50 72h300"/>
+  <circle cx="70" cy="56" r="5"/><circle cx="88" cy="56" r="5"/><circle cx="106" cy="56" r="5"/>
+  <path d="M80 230V130M130 230V160M180 230V110M230 230V175M280 230V140" class="bar"/>
+  <path d="M70 230h260" class="dash"/>
+  <path class="wave" d="M80 120l50 30 50-50 50 65 50-35"/>
+  {% elif p.category == "power" %}
+  <path d="M20 70h360"/>
+  <path d="M90 70v40M200 70v40M310 70v40"/>
+  <circle cx="90" cy="132" r="22"/><circle cx="90" cy="162" r="22"/>
+  <rect x="186" y="110" width="28" height="28"/>
+  <path d="M200 138v42"/>
+  <path class="wave" d="M175 205c8-25 17-25 25 0s17 25 25 0"/>
+  <circle cx="200" cy="205" r="34"/>
+  <path d="M310 110v28l18 18M310 156v40"/>
+  <path d="M90 184v66M200 239v11M310 196v54M20 250h360" class="dash"/>
+  <text x="68" y="285">TC</text><text x="186" y="285">relé</text><text x="292" y="285">disj.</text>
+  {% elif p.category == "embedded" %}
+  <rect x="140" y="90" width="120" height="120" rx="6"/>
+  <rect class="fill" x="168" y="118" width="64" height="64" rx="3"/>
+  <path d="M160 90V66M180 90V66M200 90V66M220 90V66M240 90V66M160 210v24M180 210v24M200 210v24M220 210v24M240 210v24M140 110h-24M140 130h-24M140 150h-24M140 170h-24M140 190h-24M260 110h24M260 130h24M260 150h24M260 170h24M260 190h24"/>
+  <path class="wave" d="M284 150h50l20-40M334 150a26 26 0 0 1 10-20"/>
+  <circle cx="354" cy="110" r="6"/>
+  <text x="178" y="155">MCU</text>
+  {% elif p.category == "telecom" %}
+  <path d="M60 230l30-90M90 140l30 90M70 200h40"/>
+  <path d="M55 120a50 50 0 0 1 70 10" />
+  <path d="M340 230l-30-90M310 140l-30 90M330 200h-40"/>
+  <path d="M345 120a50 50 0 0 0-70 10"/>
+  <path class="wave" d="M110 120Q200 60 290 120"/>
+  <path class="dash" d="M110 135H290"/>
+  <text x="168" y="155">11 GHz</text>
+  {% else %}
+  <circle cx="200" cy="150" r="80"/>
+  <path class="wave" d="M130 150h140M200 80v140"/>
+  {% endif %}
+</svg>

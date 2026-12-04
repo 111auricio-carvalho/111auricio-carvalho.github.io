@@ -14,7 +14,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{% static 'css/site.css' %}">
+  <link rel="stylesheet" href="{% static 'css/site.css' %}?v={{ asset_version }}">
+  <script>document.documentElement.classList.add("js")</script>
   {% if has_posts %}<link rel="alternate" type="application/rss+xml" title="Notas" href="{% url 'feed' %}">{% endif %}
 </head>
 <body>
@@ -46,6 +47,6 @@
       <a href="{{ profile.github_url }}" rel="noopener">github.com/{{ profile.github_user }}</a>
     </div>
   </footer>
-  <script src="{% static 'js/site.js' %}" defer></script>
+  <script src="{% static 'js/site.js' %}?v={{ asset_version }}" defer></script>
 </body>
 </html>
