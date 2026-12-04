@@ -2,6 +2,7 @@ from django.conf import settings
 from django.core.management import call_command
 from django.test import TestCase
 from django.urls import reverse
+from django.utils.html import escape
 
 from .models import Project, Repository, language_shares
 
@@ -15,7 +16,7 @@ class ContentTests(TestCase):
         resp = self.client.get(reverse("home"))
         self.assertEqual(resp.status_code, 200)
         for p in Project.objects.filter(published=True):
-            self.assertContains(resp, p.title)
+            self.assertContains(resp, escape(p.title))
 
     def test_every_project_page_renders(self):
         for p in Project.objects.filter(published=True):
