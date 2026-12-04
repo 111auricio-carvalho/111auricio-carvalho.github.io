@@ -15,14 +15,23 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{% static 'css/site.css' %}">
+  {% if has_posts %}<link rel="alternate" type="application/rss+xml" title="Notas" href="{% url 'feed' %}">{% endif %}
 </head>
 <body>
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  {% if user.is_staff %}
+  <div class="preview-bar">
+    Pré-visualização do editor: rascunhos aparecem aqui, mas não no site público.
+    {% block edit_link %}{% endblock %}
+    <a href="{% url 'admin:index' %}">Voltar ao editor</a>
+  </div>
+  {% endif %}
   <header class="topbar">
     <div class="wrap topbar-in">
       <a class="brand" href="{% url 'home' %}">{{ profile.short_name }}</a>
       <nav aria-label="Principal">
         <a href="{% url 'home' %}#projetos">Projetos</a>
+        {% if has_posts or user.is_staff %}<a href="{% url 'posts' %}">Notas</a>{% endif %}
         <a href="{% url 'home' %}#sobre">Sobre</a>
         <a href="{% url 'home' %}#contato">Contato</a>
       </nav>

@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% load static %}
-{% block og_image %}<meta property="og:image" content="{{ site_url }}{% static 'img/projetos/esplora-render.jpg' %}">{% endblock %}
+{% block og_image %}{% with c=featured.0.cover %}{% if c %}<meta property="og:image" content="{{ site_url }}{{ c.url }}">{% endif %}{% endwith %}{% endblock %}
 {% block content %}
 
 <section class="hero">
@@ -14,7 +14,7 @@
         <a href="{{ profile.github_url }}" rel="noopener">GitHub</a>
         {% if profile.linkedin_url %}<a href="{{ profile.linkedin_url }}" rel="noopener">LinkedIn</a>{% endif %}
         {% if profile.lattes_url %}<a href="{{ profile.lattes_url }}" rel="noopener">Lattes</a>{% endif %}
-        {% if profile.cv_url %}<a href="{% if '://' in profile.cv_url %}{{ profile.cv_url }}{% else %}{% static profile.cv_url %}{% endif %}">Currículo (PDF)</a>{% endif %}
+        {% if profile.cv %}<a href="{{ profile.cv.url }}">Currículo (PDF)</a>{% endif %}
         {% if profile.email %}<a href="mailto:{{ profile.email }}">{{ profile.email }}</a>{% endif %}
       </p>
     </div>
@@ -26,7 +26,7 @@
           <ellipse cx="280" cy="210" rx="170" ry="108"/>
           <ellipse cx="280" cy="210" rx="236" ry="152"/>
         </svg>
-        <div class="sun" aria-hidden="true">{{ profile.initials }}</div>
+        <div class="sun{% if profile.photo %} sun--photo{% endif %}" aria-hidden="true">{% if profile.photo %}<img src="{{ profile.photo.url }}" alt="">{% else %}{{ profile.initials }}{% endif %}</div>
         {% for pl in planets %}{% with p=pl.project %}
         <a class="planet{% if p.featured %} planet--big{% endif %}" href="{% url 'project' p.slug %}"
            data-orbit="{{ pl.orbit }}" data-angle="{{ pl.angle|stringformat:'s' }}">
@@ -50,11 +50,11 @@
     <article class="feature{% if not p.cover %} feature--text{% endif %}">
       {% if p.cover %}
       <a class="feature-media" href="{% url 'project' p.slug %}">
-        <img src="{% static p.cover %}" alt="{{ p.title }}" loading="lazy">
+        <img src="{{ p.cover.url }}" alt="{{ p.title }}" loading="lazy">
       </a>
       {% endif %}
       <div class="feature-body">
-        <p class="meta"><span class="state state-{{ p.status }}">{{ p.get_status_display|lower }}</span> {{ p.period }}{% if p.context %}, {{ p.context }}{% endif %}</p>
+        <p class="meta">{% if not p.published %}<span class="draft">oculto</span>{% endif %}<span class="state state-{{ p.status }}">{{ p.get_status_display|lower }}</span> {{ p.period }}{% if p.context %}, {{ p.context }}{% endif %}</p>
         <h3><a href="{% url 'project' p.slug %}">{{ p.title }}</a></h3>
         <p class="tagline">{{ p.tagline }}</p>
         <p>{{ p.summary|linebreaks|striptags|truncatewords:60 }}</p>
@@ -77,7 +77,7 @@
       <li>
         <span class="worklist-year">{{ p.period|default:"" }}</span>
         <div>
-          <a class="worklist-name" href="{% url 'project' p.slug %}">{{ p.title }}</a>
+          <a class="worklist-name" href="{% url 'project' p.slug %}">{{ p.title }}</a>{% if not p.published %}<span class="draft">oculto</span>{% endif %}
           <span class="worklist-desc">{{ p.tagline }}</span>
         </div>
         <span class="worklist-code">{% if p.public_repos %}<a href="{{ p.public_repos.0.html_url }}" rel="noopener">código</a>{% else %}privado{% endif %}</span>
@@ -87,6 +87,20 @@
     {% endif %}
   </div>
 </section>
+
+{% if posts %}
+<section id="notas" class="section section--notes">
+  <div class="wrap">
+    <header class="section-head section-head--row">
+      <h2>Notas</h2>
+      <a href="{% url 'posts' %}">Todas as notas →</a>
+    </header>
+    <ul class="postlist">
+      {% for post in posts %}{% include "portfolio/_post_item.html" %}{% endfor %}
+    </ul>
+  </div>
+</section>
+{% endif %}
 
 <section id="sobre" class="section section--alt">
   <div class="wrap two-col">

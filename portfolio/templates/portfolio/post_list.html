@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Notas, {{ profile.name }}{% endblock %}
+{% block description %}Textos sobre os projetos, a bancada e o que estou aprendendo.{% endblock %}
+{% block og_title %}Notas{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="wrap narrow">
+    <header class="section-head">
+      <h1>Notas</h1>
+      <p class="muted">Textos sobre os projetos, a bancada e o que estou aprendendo. <a href="{% url 'feed' %}">Assinar por RSS</a>.</p>
+    </header>
+    {% if posts %}
+    <ul class="postlist">
+      {% for post in posts %}{% include "portfolio/_post_item.html" %}{% endfor %}
+    </ul>
+    {% else %}
+    <p class="muted">Ainda não tem nada aqui.</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

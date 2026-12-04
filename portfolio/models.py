@@ -1,4 +1,10 @@
+from datetime import date
+
 from django.db import models
+from django.urls import reverse
+from django.utils.html import strip_tags
+from django.utils.text import Truncator
+from django_ckeditor_5.fields import CKEditor5Field
 
 # Cores das linguagens (mesma convenção do GitHub/linguist).
 LANGUAGE_COLORS = {
@@ -49,10 +55,9 @@ class Profile(models.Model):
     github_user = models.CharField("usuário GitHub", max_length=60)
     linkedin_url = models.URLField("LinkedIn", blank=True)
     lattes_url = models.URLField("Currículo Lattes", blank=True)
-    cv_url = models.CharField("currículo (PDF)", max_length=200, blank=True,
-                              help_text="Caminho em static/ (ex.: docs/cv.pdf) ou URL.")
-    photo = models.CharField("foto", max_length=200, blank=True,
-                             help_text="Caminho em static/ (ex.: img/foto.jpg).")
+    cv = models.FileField("currículo (PDF)", upload_to="perfil/", blank=True)
+    photo = models.ImageField("foto", upload_to="perfil/", blank=True,
+                              help_text="Aparece no centro do mapa de projetos.")
     skills = models.TextField(
         "habilidades", blank=True,
         help_text="Uma categoria por linha: <code>Categoria: item, item, item</code>")
@@ -129,7 +134,9 @@ class Project(models.Model):
     title = models.CharField("título", max_length=120)
     slug = models.SlugField(unique=True)
     tagline = models.CharField("subtítulo", max_length=200)
-    summary = models.TextField("resumo")
+    summary = models.TextField("resumo", help_text="Texto curto que aparece na página inicial.")
+    body = CKEditor5Field("texto completo", blank=True, config_name="default",
+                          help_text="Página do projeto. Se ficar vazio, mostra o resumo.")
     highlights = models.TextField("destaques", blank=True, help_text="Um por linha.")
     role = models.CharField("papel", max_length=160, blank=True)
     period = models.CharField("período", max_length=60, blank=True)
@@ -146,10 +153,7 @@ class Project(models.Model):
                                           verbose_name="repositórios")
     demo_url = models.URLField("site / demo", blank=True)
     download_url = models.URLField("download", blank=True)
-    cover = models.CharField("capa", max_length=200, blank=True,
-                             help_text="Caminho em static/ (ex.: img/projetos/simac.jpg).")
-    gallery = models.TextField("galeria", blank=True,
-                               help_text="Uma imagem por linha: <code>caminho | legenda</code>")
+    cover = models.ImageField("capa", upload_to="projetos/", blank=True)
 
     class Meta:
         verbose_name = "projeto"
@@ -158,19 +162,18 @@ class Project(models.Model):
     def __str__(self):
         return self.title
 
+    def get_absolute_url(self):
+        return reverse("project", args=[self.slug])
+
+    @property
+    def is_visible(self):
+        return self.published
+
     def highlights_list(self):
         return [h.strip() for h in self.highlights.splitlines() if h.strip()]
 
     def stack_list(self):
         return [s.strip() for s in self.stack.split(",") if s.strip()]
-
-    def gallery_list(self):
-        items = []
-        for line in self.gallery.splitlines():
-            if line.strip():
-                path, _, caption = line.partition("|")
-                items.append({"src": path.strip(), "caption": caption.strip()})
-        return items
 
     def repos(self):
         return list(self.repositories.all())
@@ -187,6 +190,69 @@ class Project(models.Model):
             for lang, size in repo.languages.items():
                 merged[lang] = merged.get(lang, 0) + size
         return language_shares(merged)
+
+
+class ProjectImage(models.Model):
+    project = models.ForeignKey(Project, on_delete=models.CASCADE, related_name="images",
+                                verbose_name="projeto")
+    image = models.ImageField("imagem", upload_to="projetos/galeria/")
+    caption = models.CharField("legenda", max_length=200, blank=True)
+    order = models.PositiveIntegerField("ordem", default=0)
+
+    class Meta:
+        verbose_name = "imagem da galeria"
+        verbose_name_plural = "galeria"
+        ordering = ["order", "id"]
+
+    def __str__(self):
+        return self.caption or self.image.name
+
+
+class Post(models.Model):
+    class Status(models.TextChoices):
+        DRAFT = "draft", "Rascunho"
+        PUBLISHED = "published", "Publicado"
+
+    title = models.CharField("título", max_length=160)
+    slug = models.SlugField("endereço", unique=True, max_length=120,
+                            help_text="Parte final do link: /notas/<b>este-texto</b>/")
+    excerpt = models.TextField("resumo", blank=True,
+                               help_text="Uma ou duas frases para a lista de posts. Se ficar vazio, usa o começo do texto.")
+    cover = models.ImageField("capa", upload_to="posts/", blank=True)
+    cover_caption = models.CharField("legenda da capa", max_length=200, blank=True)
+    body = CKEditor5Field("texto", config_name="default")
+    tags = models.CharField("tags", max_length=200, blank=True, help_text="Separadas por vírgula.")
+    projects = models.ManyToManyField(Project, blank=True, related_name="posts",
+                                      verbose_name="projetos relacionados")
+    status = models.CharField("situação", max_length=10, choices=Status.choices, default=Status.DRAFT)
+    published_at = models.DateField("data", default=date.today)
+    updated_at = models.DateTimeField("atualizado em", auto_now=True)
+
+    class Meta:
+        verbose_name = "post"
+        ordering = ["-published_at", "-id"]
+
+    def __str__(self):
+        return self.title
+
+    def get_absolute_url(self):
+        return reverse("post", args=[self.slug])
+
+    @property
+    def is_visible(self):
+        return self.status == self.Status.PUBLISHED
+
+    def tag_list(self):
+        return [t.strip() for t in self.tags.split(",") if t.strip()]
+
+    def plain_text(self):
+        return " ".join(strip_tags(self.body).split())
+
+    def summary(self):
+        return self.excerpt or Truncator(self.plain_text()).words(40)
+
+    def reading_minutes(self):
+        return max(1, round(len(self.plain_text().split()) / 200))
 
 
 class TimelineEntry(models.Model):

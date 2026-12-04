@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}{{ post.title }}, {{ profile.name }}{% endblock %}
+{% block description %}{{ post.summary }}{% endblock %}
+{% block og_title %}{{ post.title }}{% endblock %}
+{% block og_description %}{{ post.summary }}{% endblock %}
+{% block og_image %}{% if post.cover %}<meta property="og:image" content="{{ site_url }}{{ post.cover.url }}">{% endif %}{% endblock %}
+{% block edit_link %}<a href="{% url 'admin:portfolio_post_change' post.pk %}">Editar este post</a>{% endblock %}
+
+{% block content %}
+<article class="post">
+  <header class="wrap narrow post-head">
+    <a class="back" href="{% url 'posts' %}">← Notas</a>
+    <p class="meta">
+      <time datetime="{{ post.published_at|date:'Y-m-d' }}">{{ post.published_at|date:"j \d\e F \d\e Y" }}</time>,
+      {{ post.reading_minutes }} min de leitura
+      {% if post.status == "draft" %}<span class="draft">rascunho</span>{% endif %}
+    </p>
+    <h1>{{ post.title }}</h1>
+    {% if post.excerpt %}<p class="lede">{{ post.excerpt }}</p>{% endif %}
+  </header>
+
+  {% if post.cover %}
+  <figure class="wrap post-cover">
+    <img src="{{ post.cover.url }}" alt="{{ post.cover_caption|default:post.title }}">
+    {% if post.cover_caption %}<figcaption>{{ post.cover_caption }}</figcaption>{% endif %}
+  </figure>
+  {% endif %}
+
+  <div class="wrap narrow prose rich">{{ post.body|safe }}</div>
+
+  <footer class="wrap narrow post-foot">
+    {% if post.tag_list %}<p class="meta">Tags: {{ post.tag_list|join:", " }}</p>{% endif %}
+    {% with related=post.projects.all %}{% if related %}
+    <p>Sobre {% if related|length == 1 %}o projeto{% else %}os projetos{% endif %}
+      {% for p in related %}<a href="{% url 'project' p.slug %}">{{ p.title }}</a>{% if not forloop.last %}, {% endif %}{% endfor %}.</p>
+    {% endif %}{% endwith %}
+  </footer>
+
+  <nav class="wrap narrow pager" aria-label="Outros posts">
+    {% if older %}<a href="{% url 'post' older.slug %}">← {{ older.title }}</a>{% else %}<span></span>{% endif %}
+    {% if newer %}<a href="{% url 'post' newer.slug %}">{{ newer.title }} →</a>{% endif %}
+  </nav>
+</article>
+{% endblock %}

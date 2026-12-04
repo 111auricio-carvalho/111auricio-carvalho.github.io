@@ -1,12 +1,16 @@
 name: Publicar portfólio
 
+# push:                 mudança de código; usa o conteúdo já salvo no repositório
+# repository_dispatch:  botão "Publicar o site" no editor; baixa o conteúdo novo antes
 on:
   push:
     branches: [main]
+  repository_dispatch:
+    types: [publicar]
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write     # guardar no repositório o conteúdo que veio do editor
   pages: write
   id-token: write
 
@@ -17,6 +21,9 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      EDITOR_URL: ${{ secrets.EDITOR_URL }}
+      EXPORT_TOKEN: ${{ secrets.EXPORT_TOKEN }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -24,10 +31,32 @@ jobs:
           python-version: "3.13"
           cache: pip
       - run: pip install -r requirements.txt
+
+      - name: Baixar o conteúdo publicado do editor
+        if: github.event_name != 'push' && env.EDITOR_URL != ''
+        run: |
+          curl --fail --silent --show-error --retry 3 --max-time 120 \
+            -H "Authorization: Bearer $EXPORT_TOKEN" \
+            "$EDITOR_URL/exportar/conteudo.zip" -o conteudo.zip
+          rm -rf media content/portfolio.json
+          unzip -q -o conteudo.zip
+          rm conteudo.zip
+
+      - name: Guardar o conteúdo no repositório (backup)
+        if: github.event_name != 'push' && env.EDITOR_URL != ''
+        run: |
+          git config user.name "editor-do-portfolio"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A content media
+          if git diff --cached --quiet; then
+            echo "Nada mudou no conteúdo."
+          else
+            git commit -m "Conteúdo publicado pelo editor [skip ci]"
+            git push
+          fi
+
       - run: python manage.py test portfolio
       - run: python manage.py build_site
-        env:
-          DJANGO_DEBUG: "0"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

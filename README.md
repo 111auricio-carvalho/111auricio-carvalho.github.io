@@ -1,24 +1,31 @@
 # Portfólio — Maurício Moura de Carvalho
 
-Portfólio pessoal feito em **Django**, publicado como site estático no **GitHub Pages**.
+Portfólio e caderno de notas feitos em **Django**. O público vê um site estático no
+**GitHub Pages**; eu edito num painel com login (o mesmo Django, no PythonAnywhere).
 
 Os repositórios dos projetos continuam **privados**. O site mostra só o que foi escrito
-para ele (descrição, destaques, tecnologias) e metadados lidos da API do GitHub
-(visibilidade, proporção de linguagens, data da última atualização). Nenhum código
-dos projetos é copiado para cá.
+para ele e metadados lidos da API do GitHub (visibilidade, linguagens, última
+atualização). Nenhum código dos projetos é copiado para cá.
 
 ## Como funciona
 
 ```
-admin Django ──► db.sqlite3 ──export_content──► content/portfolio.json ──(git push)──►
-GitHub Actions: loaddata ► django-distill ► _site/ ► GitHub Pages
+Editor (PythonAnywhere, só eu)                 GitHub
+  /admin: projetos, notas, imagens ──"Publicar o site"──► Actions
+                         ▲                                   │
+                         └──── baixa conteúdo publicado ─────┤ (token)
+                                                             ▼
+                              content/ + media/ ► testes ► django-distill ► Pages
 ```
 
-- `content/portfolio.json` é a fonte do conteúdo publicado (versionado).
-- `db.sqlite3` é só a sua cópia local de edição (não versionado).
-- Repositórios privados que não estão ligados a um projeto publicado não são exportados.
+- Rascunhos e projetos ocultos nunca saem do editor; só vai o que está publicado
+  e as imagens que esse conteúdo usa.
+- Cada publicação grava um backup em `content/portfolio.json` e `media/` neste repositório.
+- Se o editor sair do ar, o site continua como estava.
 
-## Uso
+Instalação do editor: [deploy/PYTHONANYWHERE.md](deploy/PYTHONANYWHERE.md).
+
+## Rodar no computador
 
 ```powershell
 python -m venv .venv
@@ -31,21 +38,17 @@ python -m venv .venv
 
 | Comando | O que faz |
 |---|---|
-| `manage.py sync_github` | Atualiza os metadados dos repos já cadastrados (usa `gh auth token` ou `GITHUB_TOKEN`) |
+| `manage.py sync_github` | Atualiza metadados dos repos cadastrados (`GITHUB_READ_TOKEN` ou `gh auth token`) |
 | `manage.py sync_github --add NOME` | Cadastra outro repo para ligar a um projeto |
-| `manage.py export_content` | Salva o banco em `content/portfolio.json` |
+| `manage.py export_content` | Salva o conteúdo publicado em `content/portfolio.json` |
 | `manage.py build_site` | Gera o site estático em `_site/` (igual ao CI) |
-| `manage.py test portfolio` | Testes (inclui: repos privados nunca recebem link) |
+| `manage.py test portfolio` | Testes (repos privados sem link, rascunhos fora da exportação, token do export) |
 
-### Publicar uma alteração
+Sem o editor online, dá para publicar pelo computador: edite em `/admin`,
+rode `export_content` e faça `git push`.
 
-1. Edite no `/admin` (projetos, perfil, linha do tempo).
-2. `python manage.py sync_github` (opcional, atualiza linguagens/datas).
-3. `python manage.py export_content`
-4. `git commit -am "Atualiza conteúdo" && git push` — o Actions publica sozinho.
+## Imagens
 
-### Imagens
-
-Coloque fotos e capturas em `static/img/...` e preencha no admin:
-**capa** (`img/projetos/simac.jpg`), **galeria** (`img/projetos/simac-1.jpg | legenda`, uma por linha)
-e **foto** do perfil. Confira se as imagens não mostram nada sigiloso.
+Envie pelo admin (capa, galeria do projeto, imagens dentro do texto). Fotos grandes
+são reduzidas para no máximo 2000 px. Confira se não mostram nada sigiloso
+(IPs internos, telas de sistemas, documentos).

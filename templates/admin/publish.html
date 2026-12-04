@@ -1,0 +1,44 @@
+{% extends "admin/base_site.html" %}
+
+{% block breadcrumbs %}
+<div class="breadcrumbs"><a href="{% url 'admin:index' %}">Início</a> › Publicar o site</div>
+{% endblock %}
+
+{% block content %}
+<div class="publish-page">
+  <p>O site público (<a href="{{ site_url }}" target="_blank" rel="noopener">{{ site_url }}</a>) é gerado a partir
+     do que está <strong>publicado</strong> aqui: projetos marcados como publicados e posts com situação “Publicado”.
+     Rascunhos não saem do editor.</p>
+  <p>Ao clicar, o GitHub baixa o conteúdo, gera as páginas e coloca no ar. Leva cerca de um minuto.</p>
+
+  {% if configured %}
+  <form method="post">{% csrf_token %}
+    <p><label for="note">Nota (opcional): </label>
+       <input id="note" name="note" type="text" maxlength="100" placeholder="ex.: post novo sobre o drone" size="40"></p>
+    <button type="submit" class="button default publish-button">Publicar agora</button>
+  </form>
+  {% else %}
+  <p class="errornote">A publicação ainda não foi configurada: falta <code>GITHUB_PUBLISH_TOKEN</code> no arquivo
+     <code>.env</code> do editor. O passo a passo está em <code>deploy/PYTHONANYWHERE.md</code>.</p>
+  {% endif %}
+
+  <h2>Últimas publicações</h2>
+  {% if runs_error %}<p class="errornote">{{ runs_error }}</p>{% endif %}
+  {% if runs %}
+  <table>
+    <thead><tr><th>Quando</th><th>Origem</th><th>Situação</th><th></th></tr></thead>
+    <tbody>
+    {% for r in runs %}
+      <tr>
+        <td>{{ r.created_at|slice:":16"|cut:"T"|default:"" }}</td>
+        <td>{% if r.event == "repository_dispatch" %}editor{% elif r.event == "push" %}código{% else %}{{ r.event }}{% endif %}</td>
+        <td>{% if r.status != "completed" %}em andamento…{% elif r.conclusion == "success" %}✔ no ar{% else %}✘ {{ r.conclusion }}{% endif %}</td>
+        <td><a href="{{ r.url }}" target="_blank" rel="noopener">detalhes</a></td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  <p><a href="">Atualizar</a></p>
+  {% elif configured and not runs_error %}<p>Nenhuma publicação ainda.</p>{% endif %}
+</div>
+{% endblock %}

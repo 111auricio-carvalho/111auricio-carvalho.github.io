@@ -1,30 +1,34 @@
 {% extends "base.html" %}
-{% load static %}
 {% block title %}{{ project.title }}, {{ profile.name }}{% endblock %}
 {% block description %}{{ project.tagline }}{% endblock %}
 {% block og_title %}{{ project.title }}{% endblock %}
 {% block og_description %}{{ project.tagline }}{% endblock %}
-{% block og_image %}{% if project.cover %}<meta property="og:image" content="{{ site_url }}{% static project.cover %}">{% endif %}{% endblock %}
+{% block og_image %}{% if project.cover %}<meta property="og:image" content="{{ site_url }}{{ project.cover.url }}">{% endif %}{% endblock %}
+{% block edit_link %}<a href="{% url 'admin:portfolio_project_change' project.pk %}">Editar este projeto</a>{% endblock %}
 
 {% block content %}
 <article class="project">
   <header class="wrap project-head">
     <a class="back" href="{% url 'home' %}#projetos">← Projetos</a>
-    <p class="meta"><span class="state state-{{ project.status }}">{{ project.get_status_display|lower }}</span> {{ project.period }}{% if project.context %}, {{ project.context }}{% endif %}</p>
+    <p class="meta">{% if not project.published %}<span class="draft">oculto</span>{% endif %}<span class="state state-{{ project.status }}">{{ project.get_status_display|lower }}</span> {{ project.period }}{% if project.context %}, {{ project.context }}{% endif %}</p>
     <h1>{{ project.title }}</h1>
     <p class="lede">{{ project.tagline }}</p>
   </header>
 
   {% if project.cover %}
-  <figure class="wrap project-cover"><img src="{% static project.cover %}" alt="{{ project.title }}"></figure>
+  <figure class="wrap project-cover"><img src="{{ project.cover.url }}" alt="{{ project.title }}"></figure>
   {% endif %}
 
   <div class="wrap project-body">
-    <div class="prose">
-      {{ project.summary|linebreaks }}
+    <div class="prose rich">
+      {% if project.body %}{{ project.body|safe }}{% else %}{{ project.summary|linebreaks }}{% endif %}
       {% if project.highlights_list %}
       <h2>Detalhes</h2>
       <ul>{% for h in project.highlights_list %}<li>{{ h }}</li>{% endfor %}</ul>
+      {% endif %}
+      {% if posts %}
+      <h2>Notas sobre este projeto</h2>
+      <ul>{% for post in posts %}<li><a href="{% url 'post' post.slug %}">{{ post.title }}</a> <span class="muted">({{ post.published_at|date:"M/Y" }})</span></li>{% endfor %}</ul>
       {% endif %}
     </div>
 
@@ -50,16 +54,16 @@
     </aside>
   </div>
 
-  {% if project.gallery_list %}
+  {% with images=project.images.all %}{% if images %}
   <section class="wrap gallery" aria-label="Fotos e figuras">
-    {% for g in project.gallery_list %}
+    {% for g in images %}
     <figure>
-      <a href="{% static g.src %}"><img src="{% static g.src %}" alt="{{ g.caption }}" loading="lazy"></a>
+      <a href="{{ g.image.url }}"><img src="{{ g.image.url }}" alt="{{ g.caption }}" loading="lazy"></a>
       {% if g.caption %}<figcaption>{{ g.caption }}</figcaption>{% endif %}
     </figure>
     {% endfor %}
   </section>
-  {% endif %}
+  {% endif %}{% endwith %}
 
   <nav class="wrap pager" aria-label="Outros projetos">
     {% if prev %}<a href="{% url 'project' prev.slug %}">← {{ prev.title }}</a>{% else %}<span></span>{% endif %}

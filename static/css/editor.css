@@ -1,0 +1,3 @@
+/* Dentro do editor de texto, o conteúdo usa a mesma fonte do site. */
+.ck-content { font-family: "IBM Plex Sans", system-ui, sans-serif; font-size: 16px; line-height: 1.65; }
+.ck-content h2, .ck-content h3 { font-family: "Source Serif 4", Georgia, serif; }

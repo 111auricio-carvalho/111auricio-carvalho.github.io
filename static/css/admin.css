@@ -1,0 +1,8 @@
+/* Ajustes do editor */
+#user-tools .publish-link { font-weight: 700; color: #ffd27a; }
+.publish-page { max-width: 760px; line-height: 1.6; }
+.publish-page .publish-button { padding: 10px 22px; font-size: 1rem; }
+.publish-page table { margin-top: 8px; }
+/* Editor de texto mais alto e com a largura do formulário */
+.ck-editor__editable_inline { min-height: 380px; }
+.form-row .django-ckeditor-5 { width: 100%; max-width: 900px; }

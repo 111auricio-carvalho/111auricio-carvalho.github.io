@@ -1,2 +1,5 @@
 Django>=5.2,<6.1
 django-distill>=3.2
+django-ckeditor-5>=0.2.15
+Pillow>=10
+python-dotenv>=1.0

@@ -16,6 +16,8 @@ from django.core.management import call_command
 from django.core.management.base import BaseCommand
 from django.db import connections
 
+from portfolio.publishing import published_objects, referenced_media
+
 
 class Command(BaseCommand):
     help = "Gera o HTML estático do portfólio em _site/."
@@ -42,8 +44,17 @@ class Command(BaseCommand):
     def _build(self, output):
         call_command("distill", "generate", output_directory=str(output), force=True, collectstatic=True,
                      quiet=True, verbosity=0)
-        # O admin não é publicado: seus arquivos estáticos também não.
-        shutil.rmtree(output / "static" / "admin", ignore_errors=True)
+        # O editor não é publicado: os arquivos do admin e do CKEditor também não.
+        for folder in ("admin", "django_ckeditor_5"):
+            shutil.rmtree(output / "static" / folder, ignore_errors=True)
+        # O distill copia media/ inteira; no site vão só as imagens do conteúdo publicado.
+        shutil.rmtree(output / "media", ignore_errors=True)
+        files = referenced_media(published_objects())
+        for rel, path in files:
+            dest = output / "media" / rel
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(path, dest)
+        self.stdout.write(f"{len(files)} imagem(ns) copiadas para media/.")
         # O GitHub Pages não deve processar o site com Jekyll.
         (output / ".nojekyll").write_text("")
         pages = sum(1 for _ in output.rglob("*.html"))
