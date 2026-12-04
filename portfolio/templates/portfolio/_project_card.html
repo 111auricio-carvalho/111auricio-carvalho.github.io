@@ -1,0 +1,29 @@
+{% load static %}
+<article class="card{% if big %} card--big{% endif %}" data-category="{{ p.category }}">
+  <a class="card-cover cat-{{ p.category }}" href="{% url 'project' p.slug %}" tabindex="-1" aria-hidden="true">
+    {% if p.cover %}<img src="{% static p.cover %}" alt="" loading="lazy">{% else %}
+    <span class="cover-mark">{{ p.title|slice:":2" }}</span>{% endif %}
+  </a>
+  <div class="card-body">
+    <div class="card-meta">
+      <span class="status status-{{ p.status }}">{{ p.get_status_display }}</span>
+      <span class="mono muted">{{ p.get_category_display }}</span>
+    </div>
+    <h3><a href="{% url 'project' p.slug %}">{{ p.title }}</a></h3>
+    <p class="tagline">{{ p.tagline }}</p>
+    {% if big %}<p class="summary">{{ p.summary|truncatewords:48 }}</p>{% endif %}
+    <ul class="tags">{% for t in p.stack_list|slice:":7" %}<li>{{ t }}</li>{% endfor %}</ul>
+    {% include "portfolio/_lang_bar.html" with shares=p.language_shares compact=True %}
+    <div class="card-foot">
+      {% with pub=p.public_repos priv=p.private_count %}
+        {% for r in pub %}<a class="chip chip--sm" href="{{ r.html_url }}" rel="noopener">⌥ {{ r.name }}</a>{% endfor %}
+        {% if priv %}<span class="lock" title="O código está em repositório privado">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1h1zm2 0h6V7a3 3 0 0 0-6 0v3z"/></svg>
+          {% if priv == 1 %}código privado{% else %}{{ priv }} repos privados{% endif %}</span>{% endif %}
+      {% endwith %}
+      {% if p.demo_url %}<a class="chip chip--sm chip--accent" href="{{ p.demo_url }}" rel="noopener">Ver online ↗</a>{% endif %}
+      {% if p.download_url %}<a class="chip chip--sm chip--accent" href="{{ p.download_url }}" rel="noopener">Baixar ↓</a>{% endif %}
+      <a class="more" href="{% url 'project' p.slug %}">Detalhes →</a>
+    </div>
+  </div>
+</article>

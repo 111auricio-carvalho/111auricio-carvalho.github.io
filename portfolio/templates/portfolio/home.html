@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+
+<section class="hero">
+  <div class="wrap hero-in">
+    <div class="hero-text">
+      <p class="eyebrow mono">{{ profile.headline }}</p>
+      <h1>{{ profile.name }}</h1>
+      <p class="lede">{{ profile.intro|linebreaksbr }}</p>
+      <div class="chips">
+        <a class="chip" href="{{ profile.github_url }}" rel="noopener">GitHub</a>
+        {% if profile.linkedin_url %}<a class="chip" href="{{ profile.linkedin_url }}" rel="noopener">LinkedIn</a>{% endif %}
+        {% if profile.lattes_url %}<a class="chip" href="{{ profile.lattes_url }}" rel="noopener">Lattes</a>{% endif %}
+        {% if profile.cv_url %}<a class="chip" href="{% if '://' in profile.cv_url %}{{ profile.cv_url }}{% else %}{% static profile.cv_url %}{% endif %}">Currículo (PDF)</a>{% endif %}
+        <a class="chip chip--accent" href="#contato">Contato</a>
+      </div>
+    </div>
+
+    <figure class="scope" aria-label="Osciloscópio decorativo com as três fases de um sistema trifásico">
+      {% if profile.photo %}<img class="portrait" src="{% static profile.photo %}" alt="Foto de {{ profile.name }}">{% endif %}
+      <canvas id="scope" width="520" height="300" aria-hidden="true"></canvas>
+      <figcaption class="mono">
+        <span><i class="ph ph-a"></i>Fase A</span><span><i class="ph ph-b"></i>Fase B</span><span><i class="ph ph-c"></i>Fase C</span>
+        <span class="muted">60 Hz · 120°</span>
+      </figcaption>
+    </figure>
+  </div>
+
+  <div class="wrap">
+    <dl class="stats">
+      <div><dt>projetos</dt><dd>{{ stats.projects }}</dd></div>
+      <div><dt>repositórios</dt><dd>{{ stats.repos }}</dd></div>
+      <div><dt>privados</dt><dd>{{ stats.private }}</dd></div>
+      <div><dt>linguagens</dt><dd>{{ stats.languages }}</dd></div>
+    </dl>
+    {% include "portfolio/_lang_bar.html" with shares=language_mix %}
+    <p class="note mono">Os repositórios privados continuam privados. Aqui aparecem só a descrição, as tecnologias e a proporção de linguagens de cada um.</p>
+  </div>
+</section>
+
+<section id="projetos" class="section">
+  <div class="wrap">
+    <header class="section-head">
+      <p class="eyebrow mono">01 · Projetos</p>
+      <h2>Em destaque</h2>
+    </header>
+    <div class="featured">
+      {% for p in featured %}{% include "portfolio/_project_card.html" with big=True %}{% endfor %}
+    </div>
+
+    {% if others %}
+    <header class="section-head section-head--row">
+      <h2>Outros projetos</h2>
+      <div class="filters" role="group" aria-label="Filtrar por categoria">
+        <button type="button" class="filter is-on" data-filter="*">Todos</button>
+        {% for key, label in categories %}<button type="button" class="filter" data-filter="{{ key }}">{{ label }}</button>{% endfor %}
+      </div>
+    </header>
+    <div class="grid" data-filter-target>
+      {% for p in others %}{% include "portfolio/_project_card.html" %}{% endfor %}
+    </div>
+    <p class="empty mono" hidden>Nenhum outro projeto nesta categoria.</p>
+    {% endif %}
+  </div>
+</section>
+
+<section id="trajetoria" class="section section--alt">
+  <div class="wrap two-col">
+    <div>
+      <header class="section-head">
+        <p class="eyebrow mono">02 · Trajetória</p>
+        <h2>Formação e experiência</h2>
+      </header>
+      {% for kind, entries in timeline.items %}
+      <h3 class="tl-title mono">{{ kind }}</h3>
+      <ol class="timeline">
+        {% for e in entries %}
+        <li>
+          <span class="tl-period mono">{{ e.period }}</span>
+          <strong>{{ e.title }}</strong>
+          {% if e.org %}<span class="muted">{{ e.org }}</span>{% endif %}
+          {% if e.description %}<p>{{ e.description }}</p>{% endif %}
+        </li>
+        {% endfor %}
+      </ol>
+      {% endfor %}
+    </div>
+    <div>
+      <header class="section-head">
+        <p class="eyebrow mono">03 · Habilidades</p>
+        <h2>Ferramentas do dia a dia</h2>
+      </header>
+      {% if profile.about %}<p class="about">{{ profile.about|linebreaksbr }}</p>{% endif %}
+      {% for g in profile.skill_groups %}
+      <div class="skill-group">
+        <h3 class="mono">{{ g.title }}</h3>
+        <ul class="tags">{% for i in g.items %}<li>{{ i }}</li>{% endfor %}</ul>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section id="contato" class="section contact">
+  <div class="wrap">
+    <p class="eyebrow mono">04 · Contato</p>
+    <h2>{{ profile.open_to|default:"Vamos conversar?" }}</h2>
+    <div class="chips">
+      {% if profile.email %}
+        <a class="chip chip--accent" href="mailto:{{ profile.email }}">{{ profile.email }}</a>
+        <button class="chip copy" type="button" data-copy="{{ profile.email }}">Copiar e-mail</button>
+      {% endif %}
+      {% if profile.linkedin_url %}<a class="chip" href="{{ profile.linkedin_url }}" rel="noopener">LinkedIn</a>{% endif %}
+      <a class="chip" href="{{ profile.github_url }}" rel="noopener">GitHub · {{ profile.github_user }}</a>
+      {% if profile.lattes_url %}<a class="chip" href="{{ profile.lattes_url }}" rel="noopener">Lattes</a>{% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}

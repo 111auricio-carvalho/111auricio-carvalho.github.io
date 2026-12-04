@@ -1,0 +1,582 @@
+[
+{
+  "model": "portfolio.profile",
+  "pk": 2,
+  "fields": {
+    "name": "Maurício Moura de Carvalho",
+    "short_name": "Maurício Carvalho",
+    "headline": "Engenharia Elétrica · UFT · Palmas, TO",
+    "intro": "Estudante de Engenharia Elétrica na Universidade Federal do Tocantins. Desenvolvo sistemas de ponta a ponta: placas e firmware para ESP32, redes LoRaWAN e MQTT, supervisórios SCADA, APIs em Python e aplicativos para estudo de sistemas elétricos.",
+    "about": "Gosto de projetos que saem do papel: do esquemático no KiCad ao dashboard rodando no servidor. A maioria dos repositórios é privada (trabalhos acadêmicos, projetos institucionais e em andamento), por isso aqui estão descritos o problema, a solução e as tecnologias de cada um.",
+    "location": "Palmas, TO",
+    "email": "",
+    "github_user": "111auricio-carvalho",
+    "linkedin_url": "",
+    "lattes_url": "",
+    "cv_url": "",
+    "photo": "",
+    "skills": "Embarcados: ESP32 (ESP-IDF), Arduino, ESP32-S3, FreeRTOS, controle PID, ESP-NOW\nIoT & Redes: LoRaWAN (AU915), ChirpStack, MQTT, ThingsBoard, SNMP, Rádio enlace\nHardware: KiCad, projeto de PCB, SystemVerilog, energia solar\nSoftware: Python, Django, FastAPI, React, TypeScript, PostgreSQL, Docker, Kotlin (Android)\nSistemas Elétricos: Proteção (ANSI 50/51/79), CLP Altus, SCADA, LaTeX",
+    "open_to": "Aberto a estágio, projetos de pesquisa e colaborações em IoT, automação e sistemas elétricos."
+  }
+},
+{
+  "model": "portfolio.repository",
+  "pk": 11,
+  "fields": {
+    "name": "Drone",
+    "description": "",
+    "is_private": false,
+    "html_url": "https://github.com/111auricio-carvalho/Drone",
+    "homepage": "",
+    "primary_language": "C++",
+    "languages": {
+      "C++": 54842,
+      "Python": 43866,
+      "C": 17317
+    },
+    "topics": [],
+    "created_at": "2026-11-26T02:43:14Z",
+    "pushed_at": "2026-11-27T00:34:09Z",
+    "synced_at": "2026-12-04T15:38:36.111Z"
+  }
+},
+{
+  "model": "portfolio.repository",
+  "pk": 3,
+  "fields": {
+    "name": "Esplora",
+    "description": "",
+    "is_private": true,
+    "html_url": "https://github.com/111auricio-carvalho/Esplora",
+    "homepage": "",
+    "primary_language": "C",
+    "languages": {
+      "C": 13727,
+      "Python": 572,
+      "CMake": 537,
+      "Dockerfile": 279
+    },
+    "topics": [],
+    "created_at": "2026-10-13T14:07:41Z",
+    "pushed_at": "2026-10-13T14:13:41Z",
+    "synced_at": "2026-12-04T15:38:36.111Z"
+  }
+},
+{
+  "model": "portfolio.repository",
+  "pk": 10,
+  "fields": {
+    "name": "MRIK3-IE",
+    "description": "Simulador didático de relé de sobrecorrente trifásico",
+    "is_private": false,
+    "html_url": "https://github.com/111auricio-carvalho/MRIK3-IE",
+    "homepage": "",
+    "primary_language": "Kotlin",
+    "languages": {
+      "Kotlin": 306705
+    },
+    "topics": [],
+    "created_at": "2026-06-19T19:43:14Z",
+    "pushed_at": "2026-06-22T16:04:19Z",
+    "synced_at": "2026-12-04T15:38:36.111Z"
+  }
+},
+{
+  "model": "portfolio.repository",
+  "pk": 12,
+  "fields": {
+    "name": "Projeto_Braco",
+    "description": "Manipulador robótico 6 DOF com Arduino Uno - Projeto Final de Arquitetura de Computadores (UFT 2026.2)",
+    "is_private": true,
+    "html_url": "https://github.com/111auricio-carvalho/Projeto_Braco",
+    "homepage": "",
+    "primary_language": "HTML",
+    "languages": {
+      "HTML": 137798,
+      "TeX": 87620,
+      "C++": 33838,
+      "CSS": 6733,
+      "PowerShell": 2516
+    },
+    "topics": [],
+    "created_at": "2026-11-27T10:26:24Z",
+    "pushed_at": "2026-11-27T10:26:40Z",
+    "synced_at": "2026-12-04T15:38:36.111Z"
+  }
+},
+{
+  "model": "portfolio.repository",
+  "pk": 5,
+  "fields": {
+    "name": "RICOH",
+    "description": "",
+    "is_private": true,
+    "html_url": "https://github.com/111auricio-carvalho/RICOH",
+    "homepage": "",
+    "primary_language": "Python",
+    "languages": {
+      "Python": 171070,
+      "TypeScript": 125747,
+      "Shell": 1860,
+      "Dockerfile": 1411,
+      "CSS": 1065,
+      "Mako": 469,
+      "HTML": 438
+    },
+    "topics": [],
+    "created_at": "2026-04-28T15:42:22Z",
+    "pushed_at": "2026-12-03T14:14:02Z",
+    "synced_at": "2026-12-04T15:38:36.111Z"
+  }
+},
+{
+  "model": "portfolio.repository",
+  "pk": 14,
+  "fields": {
+    "name": "radio-enlace-renla",
+    "description": "",
+    "is_private": true,
+    "html_url": "https://github.com/111auricio-carvalho/radio-enlace-renla",
+    "homepage": "",
+    "primary_language": "TeX",
+    "languages": {
+      "TeX": 69434
+    },
+    "topics": [],
+    "created_at": "2026-06-25T17:29:38Z",
+    "pushed_at": "2026-06-25T19:45:48Z",
+    "synced_at": "2026-12-04T15:38:36.111Z"
+  }
+},
+{
+  "model": "portfolio.repository",
+  "pk": 13,
+  "fields": {
+    "name": "scada-resv",
+    "description": "Reservatórios em circuito fechado com CLP Altus XP325 (bancada DLB TSCLP)",
+    "is_private": true,
+    "html_url": "https://github.com/111auricio-carvalho/scada-resv",
+    "homepage": "",
+    "primary_language": "TeX",
+    "languages": {
+      "TeX": 50146,
+      "HTML": 45692,
+      "Smalltalk": 16437
+    },
+    "topics": [],
+    "created_at": "2026-11-11T05:25:58Z",
+    "pushed_at": "2026-12-01T12:58:03Z",
+    "synced_at": "2026-12-04T15:38:36.111Z"
+  }
+},
+{
+  "model": "portfolio.repository",
+  "pk": 9,
+  "fields": {
+    "name": "simac-PCB",
+    "description": "",
+    "is_private": true,
+    "html_url": "https://github.com/111auricio-carvalho/simac-PCB",
+    "homepage": "",
+    "primary_language": "",
+    "languages": {},
+    "topics": [],
+    "created_at": "2026-03-14T20:57:09Z",
+    "pushed_at": "2026-11-14T20:30:31Z",
+    "synced_at": "2026-12-04T15:38:36.111Z"
+  }
+},
+{
+  "model": "portfolio.repository",
+  "pk": 7,
+  "fields": {
+    "name": "simac-dashboard",
+    "description": "",
+    "is_private": true,
+    "html_url": "https://github.com/111auricio-carvalho/simac-dashboard",
+    "homepage": "",
+    "primary_language": "JavaScript",
+    "languages": {
+      "JavaScript": 762469,
+      "Python": 128034,
+      "CSS": 69001,
+      "HTML": 2761,
+      "Dockerfile": 1383
+    },
+    "topics": [],
+    "created_at": "2025-12-20T04:42:46Z",
+    "pushed_at": "2026-11-16T01:16:04Z",
+    "synced_at": "2026-12-04T15:38:36.111Z"
+  }
+},
+{
+  "model": "portfolio.repository",
+  "pk": 6,
+  "fields": {
+    "name": "simac-esp",
+    "description": "Projeto de monitoramento do nível de caixas de água usando boia elétrica",
+    "is_private": true,
+    "html_url": "https://github.com/111auricio-carvalho/simac-esp",
+    "homepage": "",
+    "primary_language": "C",
+    "languages": {
+      "C": 61218,
+      "Python": 7916,
+      "CMake": 944,
+      "PowerShell": 457,
+      "Dockerfile": 279
+    },
+    "topics": [],
+    "created_at": "2025-10-25T00:18:22Z",
+    "pushed_at": "2026-11-16T01:16:07Z",
+    "synced_at": "2026-12-04T15:38:36.111Z"
+  }
+},
+{
+  "model": "portfolio.repository",
+  "pk": 8,
+  "fields": {
+    "name": "simac-mosquitto-stack",
+    "description": "",
+    "is_private": true,
+    "html_url": "https://github.com/111auricio-carvalho/simac-mosquitto-stack",
+    "homepage": "",
+    "primary_language": "Go",
+    "languages": {
+      "Go": 26995,
+      "Shell": 2693,
+      "JavaScript": 716
+    },
+    "topics": [],
+    "created_at": "2025-10-27T21:31:41Z",
+    "pushed_at": "2026-03-07T17:18:52Z",
+    "synced_at": "2026-12-04T15:38:36.111Z"
+  }
+},
+{
+  "model": "portfolio.repository",
+  "pk": 2,
+  "fields": {
+    "name": "tcc-eleletrica",
+    "description": "",
+    "is_private": true,
+    "html_url": "https://github.com/111auricio-carvalho/tcc-eleletrica",
+    "homepage": "",
+    "primary_language": "TeX",
+    "languages": {
+      "TeX": 1177906,
+      "BibTeX Style": 416848,
+      "Python": 235372,
+      "HTML": 191781,
+      "PowerShell": 13307,
+      "AGS Script": 8044,
+      "Makefile": 1541,
+      "Perl": 336
+    },
+    "topics": [],
+    "created_at": "2026-03-08T06:03:07Z",
+    "pushed_at": "2026-12-01T12:57:07Z",
+    "synced_at": "2026-12-04T15:38:36.111Z"
+  }
+},
+{
+  "model": "portfolio.repository",
+  "pk": 1,
+  "fields": {
+    "name": "tcc-monitoramento-aguas",
+    "description": "",
+    "is_private": true,
+    "html_url": "https://github.com/111auricio-carvalho/tcc-monitoramento-aguas",
+    "homepage": "",
+    "primary_language": "Python",
+    "languages": {
+      "Python": 1962992,
+      "TeX": 342551,
+      "C": 36410,
+      "Assembly": 2461,
+      "Shell": 1169,
+      "CMake": 733
+    },
+    "topics": [],
+    "created_at": "2026-08-26T19:38:14Z",
+    "pushed_at": "2026-11-29T05:28:43Z",
+    "synced_at": "2026-12-04T15:38:36.111Z"
+  }
+},
+{
+  "model": "portfolio.repository",
+  "pk": 4,
+  "fields": {
+    "name": "uft-reservoirs-thingsboard",
+    "description": "ThingsBoard SCADA e monitoramento de reservatorios UFT - Dashboards, simuladores e casos de uso",
+    "is_private": true,
+    "html_url": "https://github.com/111auricio-carvalho/uft-reservoirs-thingsboard",
+    "homepage": "",
+    "primary_language": "Dart",
+    "languages": {
+      "Dart": 2162895,
+      "Python": 789179,
+      "Java": 664712,
+      "C++": 596308,
+      "Shell": 26309,
+      "Swift": 11679,
+      "Kotlin": 10715,
+      "C": 3863,
+      "Ruby": 2293,
+      "Dockerfile": 910,
+      "Objective-C": 38
+    },
+    "topics": [],
+    "created_at": "2026-11-15T05:12:02Z",
+    "pushed_at": "2026-11-19T16:41:40Z",
+    "synced_at": "2026-12-04T15:38:36.111Z"
+  }
+},
+{
+  "model": "portfolio.project",
+  "pk": 9,
+  "fields": {
+    "title": "ESPLoRa · Telemetria de reservatórios",
+    "slug": "esplora-telemetria",
+    "tagline": "TCC: nó LoRaWAN solar e supervisório IoT-SCADA para os reservatórios do campus UFT Palmas.",
+    "summary": "Sistema de telemetria IoT-SCADA para monitorar os reservatórios hídricos do campus. Uma placa própria com ESP32 e modem Wio-E5 mede nível, volume e consumo a cada 15 minutos e envia por LoRaWAN (AU915) até o ChirpStack, que entrega os dados a dashboards no ThingsBoard. O mesmo hardware tem um perfil de sala de aula, alimentado por fonte, que comanda ar-condicionado e projetor por infravermelho.",
+    "highlights": "Placa projetada no KiCad: ESP32-WROOM-32UE + Wio-E5, DRC sem erros, BOM fechada (v1.1).\nAlimentação selecionável: painel solar + bateria 18650 ou fonte de 5 V.\nLoRaWAN Classe A (reservatório) e Classe C (sala de aula) com o mesmo hardware.\nFirmware ESP-IDF de boia LoRaWAN com OTAA/ABP, backoff de join e fallback.\nDashboards ThingsBoard adaptados dos casos de uso Fuel Level Monitoring e SCADA.\nTrabalho escrito em formato IEEE com ferramenta própria de revisão de citações.",
+    "role": "Autor (TCC)",
+    "period": "2025 – atual",
+    "context": "TCC · Engenharia Elétrica · UFT",
+    "stack": "ESP32, ESP-IDF, Wio-E5, LoRaWAN, ChirpStack, ThingsBoard, KiCad, Python, LaTeX",
+    "status": "dev",
+    "category": "iot",
+    "featured": true,
+    "order": 10,
+    "published": true,
+    "demo_url": "",
+    "download_url": "",
+    "cover": "",
+    "gallery": "",
+    "repositories": [
+      3,
+      2,
+      1,
+      4
+    ]
+  }
+},
+{
+  "model": "portfolio.project",
+  "pk": 10,
+  "fields": {
+    "title": "SIMONI · Monitoramento de impressoras",
+    "slug": "simoni",
+    "tagline": "Monitora via SNMP o parque de impressão da DTIC do Campus Palmas/UFT.",
+    "summary": "Plataforma web que acompanha toner, papel, contadores, alertas e consumo mensal de todas as impressoras da rede. Um coletor lê os equipamentos em paralelo a cada 60 s e grava as leituras no PostgreSQL. A API em FastAPI serve o dashboard em React e autentica pelo LDAP institucional da UFT, com perfis de acesso.",
+    "highlights": "Coletor SNMP assíncrono: uma leitura por impressora a cada 60 s.\nSuporte a Ricoh, HP, Kyocera, Brother, Epson, Canon, Xerox e qualquer equipamento com a Printer MIB (RFC 3805).\nMarca detectada automaticamente pelo SNMP no cadastro.\nLogin LDAP/AD institucional e perfis de acesso.\nImplantação em Docker Compose com migrações Alembic.",
+    "role": "Desenvolvedor",
+    "period": "2026",
+    "context": "DTIC · Campus Palmas / UFT",
+    "stack": "Python, FastAPI, React, TypeScript, Vite, PostgreSQL, SNMP, LDAP, Alembic, Docker",
+    "status": "dev",
+    "category": "software",
+    "featured": true,
+    "order": 20,
+    "published": true,
+    "demo_url": "",
+    "download_url": "",
+    "cover": "",
+    "gallery": "",
+    "repositories": [
+      5
+    ]
+  }
+},
+{
+  "model": "portfolio.project",
+  "pk": 11,
+  "fields": {
+    "title": "SIMAC · Caixa d'água inteligente",
+    "slug": "simac",
+    "tagline": "Monitoramento de nível de caixas d'água: firmware ESP32, broker MQTT e dashboard web.",
+    "summary": "Sistema completo para monitorar caixas d'água com chaves-boia. O firmware ESP-IDF lê até três boias, indica o nível em LEDs e publica a telemetria via MQTT no ThingsBoard, com atualização OTA e provisionamento automático. Um dashboard próprio em FastAPI + React mostra os reservatórios e recebe webhooks do ThingsBoard.",
+    "highlights": "Firmware ESP-IDF 5.5 com MQTT, comandos RPC, light sleep, NVS e OTA.\nProvisionamento automático dos dispositivos no ThingsBoard.\nDashboard FastAPI + React/Vite + PostgreSQL, implantado com Docker.\nStack Mosquitto com serviços auxiliares em Go.\nPlaca dedicada (PCB) para o nó sensor.",
+    "role": "Desenvolvedor (hardware, firmware e web)",
+    "period": "2025 – 2026",
+    "context": "",
+    "stack": "ESP32, ESP-IDF, MQTT, ThingsBoard, OTA, FastAPI, React, PostgreSQL, Go, Docker",
+    "status": "done",
+    "category": "iot",
+    "featured": true,
+    "order": 30,
+    "published": true,
+    "demo_url": "",
+    "download_url": "",
+    "cover": "",
+    "gallery": "",
+    "repositories": [
+      9,
+      7,
+      6,
+      8
+    ]
+  }
+},
+{
+  "model": "portfolio.project",
+  "pk": 12,
+  "fields": {
+    "title": "Simulador MRIK3-IE",
+    "slug": "simulador-mrik3-ie",
+    "tagline": "App Android que simula o relé de sobrecorrente Woodward/SEG MRIK3-IE.",
+    "summary": "Aplicativo didático para a disciplina de Proteção de Sistemas Elétricos. Reproduz o painel e a lógica do relé de sobrecorrente trifásico + neutro com religamento automático (ANSI 50/51, 50/51N, 62BF e 79), fiel ao manual do fabricante. Também traz calculadora de parametrização, estudo de coordenação de subestação de 34,5 kV, diagramas e curvas IEC.",
+    "highlights": "Réplica do painel físico: LEDs, display, teclas e todos os ajustes.\nPainel de campo: energiza, parte o motor, injeta faltas e mostra a proteção atuando.\nCurvas IEC (DEFT/NI/VI/EI/RI/LI) em escala log-log.\nCoordenação 34,5 kV conforme CEMIG ND 5.3 e Energisa NDU 002.\nAPK publicado em releases do GitHub.",
+    "role": "Autor",
+    "period": "2026",
+    "context": "Proteção de Sistemas Elétricos · UFT",
+    "stack": "Kotlin, Android, Proteção ANSI 50/51/79, Curvas IEC",
+    "status": "done",
+    "category": "power",
+    "featured": true,
+    "order": 40,
+    "published": true,
+    "demo_url": "",
+    "download_url": "https://github.com/111auricio-carvalho/MRIK3-IE/releases/latest",
+    "cover": "",
+    "gallery": "",
+    "repositories": [
+      10
+    ]
+  }
+},
+{
+  "model": "portfolio.project",
+  "pk": 13,
+  "fields": {
+    "title": "Drone ESP32-S3",
+    "slug": "drone-esp32-s3",
+    "tagline": "Quadricóptero de ~100 g com controladora de voo própria e telemetria ao vivo.",
+    "summary": "Controladora de voo escrita do zero para um ESP32-S3 com IMU MPU-6050 e quatro ESCs em PWM de 500 Hz, pilotada por um controle também baseado em ESP32 via ESP-NOW. Um console em Python no PC registra o voo, plota os dados ao vivo e sugere ajustes de sintonia.",
+    "highlights": "PID em cascata (ângulo → taxa) com termo D filtrado e mixer em X.\nSintonia ao vivo e auto-redução de ganho.\nDetecção automática da orientação dos eixos da IMU com a gravidade.\nFerramenta Python: log CSV, gráfico ao vivo e análise do voo.\nScript do Fusion 360 que exporta massa, CG e inércia do modelo 3D.",
+    "role": "Autor",
+    "period": "2026",
+    "context": "",
+    "stack": "ESP32-S3, C++, MPU-6050, ESP-NOW, Controle PID, Python, Fusion 360",
+    "status": "dev",
+    "category": "embedded",
+    "featured": false,
+    "order": 50,
+    "published": true,
+    "demo_url": "",
+    "download_url": "",
+    "cover": "",
+    "gallery": "",
+    "repositories": [
+      11
+    ]
+  }
+},
+{
+  "model": "portfolio.project",
+  "pk": 14,
+  "fields": {
+    "title": "Braço robótico 6 DOF",
+    "slug": "braco-robotico-6dof",
+    "tagline": "Manipulador de seis servos controlado por três joysticks com Arduino Uno.",
+    "summary": "Firmware para comandar um braço robótico de alumínio com seis servos MG996R a partir de três joysticks analógicos. Tem movimento suave com rampa de aceleração, limites de software por junta, abertura e fechamento da garra por botão e retorno coordenado à posição de repouso.",
+    "highlights": "Rampa de aceleração por junta para movimentos suaves.\nLimites de software e retorno coordenado à posição HOME.\nDimensionamento da alimentação: fonte de 10 A e capacitor de desacoplamento.",
+    "role": "Equipe",
+    "period": "2026",
+    "context": "Arquitetura de Computadores · UFT 2026.2",
+    "stack": "Arduino Uno, C++, Servos MG996R, Joystick KY-023",
+    "status": "academic",
+    "category": "embedded",
+    "featured": false,
+    "order": 60,
+    "published": true,
+    "demo_url": "",
+    "download_url": "",
+    "cover": "",
+    "gallery": "",
+    "repositories": [
+      12
+    ]
+  }
+},
+{
+  "model": "portfolio.project",
+  "pk": 15,
+  "fields": {
+    "title": "Reservatórios com CLP Altus",
+    "slug": "scada-reservatorios-clp",
+    "tagline": "Controle de reservatórios em circuito fechado com CLP Altus XP325 e supervisório.",
+    "summary": "Automação de reservatórios em circuito fechado na bancada didática DLB TSCLP, com CLP Altus XP325, lógica de controle e telas de supervisão.",
+    "highlights": "",
+    "role": "Equipe",
+    "period": "2026",
+    "context": "Laboratório de CLP · UFT",
+    "stack": "CLP Altus XP325, SCADA, Automação, LaTeX",
+    "status": "academic",
+    "category": "power",
+    "featured": false,
+    "order": 70,
+    "published": true,
+    "demo_url": "",
+    "download_url": "",
+    "cover": "",
+    "gallery": "",
+    "repositories": [
+      13
+    ]
+  }
+},
+{
+  "model": "portfolio.project",
+  "pk": 16,
+  "fields": {
+    "title": "Rádio enlace 11 GHz",
+    "slug": "radio-enlace-11ghz",
+    "tagline": "Dimensionamento de enlaces ponto a ponto para o Núcleo Colonial Aliança do Gurguéia (PI).",
+    "summary": "Projeto de enlaces de rádio ponto a ponto na faixa de 11 GHz para levar conectividade a uma comunidade no Piauí: levantamento de cobertura, simulações no Cambium LINKPlanner, escolha de equipamentos e orçamento de materiais e custos.",
+    "highlights": "",
+    "role": "Coautor (equipe de 3)",
+    "period": "2026",
+    "context": "Rádio Enlace · UFT",
+    "stack": "Cambium LINKPlanner, Rádio enlace, Ubiquiti, LaTeX",
+    "status": "academic",
+    "category": "telecom",
+    "featured": false,
+    "order": 80,
+    "published": true,
+    "demo_url": "",
+    "download_url": "",
+    "cover": "",
+    "gallery": "",
+    "repositories": [
+      14
+    ]
+  }
+},
+{
+  "model": "portfolio.timelineentry",
+  "pk": 3,
+  "fields": {
+    "kind": "edu",
+    "title": "Bacharelado em Engenharia Elétrica",
+    "org": "Universidade Federal do Tocantins (UFT) · Palmas",
+    "period": "em andamento",
+    "description": "",
+    "order": 10
+  }
+},
+{
+  "model": "portfolio.timelineentry",
+  "pk": 4,
+  "fields": {
+    "kind": "work",
+    "title": "Desenvolvimento do SIMONI",
+    "org": "DTIC · Campus Palmas / UFT",
+    "period": "2026",
+    "description": "Sistema de monitoramento do parque de impressão via SNMP.",
+    "order": 20
+  }
+}
+]
+

@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}{{ project.title }} · {{ profile.name }}{% endblock %}
+{% block description %}{{ project.tagline }}{% endblock %}
+{% block og_title %}{{ project.title }}{% endblock %}
+{% block og_description %}{{ project.tagline }}{% endblock %}
+
+{% block content %}
+<article class="project">
+  <header class="project-head cat-{{ project.category }}">
+    <div class="wrap">
+      <a class="back mono" href="{% url 'home' %}#projetos">← todos os projetos</a>
+      <div class="card-meta">
+        <span class="status status-{{ project.status }}">{{ project.get_status_display }}</span>
+        <span class="mono muted">{{ project.get_category_display }}</span>
+      </div>
+      <h1>{{ project.title }}</h1>
+      <p class="lede">{{ project.tagline }}</p>
+      <div class="chips">
+        {% if project.demo_url %}<a class="chip chip--accent" href="{{ project.demo_url }}" rel="noopener">Ver online ↗</a>{% endif %}
+        {% if project.download_url %}<a class="chip chip--accent" href="{{ project.download_url }}" rel="noopener">Baixar ↓</a>{% endif %}
+        {% for r in project.public_repos %}<a class="chip" href="{{ r.html_url }}" rel="noopener">Código · {{ r.name }}</a>{% endfor %}
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap project-body">
+    <div class="project-main">
+      {% if project.cover %}<img class="project-cover" src="{% static project.cover %}" alt="{{ project.title }}">{% endif %}
+      <p class="summary-lg">{{ project.summary|linebreaksbr }}</p>
+      {% if project.highlights_list %}
+      <h2>Destaques</h2>
+      <ul class="points">{% for h in project.highlights_list %}<li>{{ h }}</li>{% endfor %}</ul>
+      {% endif %}
+
+      {% if project.gallery_list %}
+      <h2>Galeria</h2>
+      <div class="gallery">
+        {% for g in project.gallery_list %}
+        <figure><a href="{% static g.src %}"><img src="{% static g.src %}" alt="{{ g.caption }}" loading="lazy"></a>
+          {% if g.caption %}<figcaption>{{ g.caption }}</figcaption>{% endif %}</figure>
+        {% endfor %}
+      </div>
+      {% endif %}
+
+      {% if project.repos %}
+      <h2>Repositórios</h2>
+      <ul class="repos">
+        {% for r in project.repos %}
+        <li class="repo">
+          <div class="repo-head">
+            {% if r.is_private %}
+              <span class="mono repo-name">{{ r.name }}</span>
+              <span class="lock"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1h1zm2 0h6V7a3 3 0 0 0-6 0v3z"/></svg>privado</span>
+            {% else %}
+              <a class="mono repo-name" href="{{ r.html_url }}" rel="noopener">{{ r.name }} ↗</a>
+              <span class="pill-public">público</span>
+            {% endif %}
+            {% if r.pushed_at %}<span class="muted mono small">atualizado em {{ r.pushed_at|date:"M/Y" }}</span>{% endif %}
+          </div>
+          {% if r.description %}<p>{{ r.description }}</p>{% endif %}
+          {% include "portfolio/_lang_bar.html" with shares=r.language_shares %}
+        </li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+    </div>
+
+    <aside class="spec">
+      <table>
+        <caption class="mono">Ficha técnica</caption>
+        {% if project.role %}<tr><th>Papel</th><td>{{ project.role }}</td></tr>{% endif %}
+        {% if project.period %}<tr><th>Período</th><td>{{ project.period }}</td></tr>{% endif %}
+        {% if project.context %}<tr><th>Contexto</th><td>{{ project.context }}</td></tr>{% endif %}
+        <tr><th>Status</th><td>{{ project.get_status_display }}</td></tr>
+        <tr><th>Código</th><td>{% if project.public_repos %}aberto{% if project.private_count %} (parcial){% endif %}{% elif project.private_count %}privado{% else %}—{% endif %}</td></tr>
+      </table>
+      {% if project.stack_list %}
+      <h3 class="mono">Tecnologias</h3>
+      <ul class="tags">{% for t in project.stack_list %}<li>{{ t }}</li>{% endfor %}</ul>
+      {% endif %}
+      {% if project.language_shares %}
+      <h3 class="mono">Linguagens</h3>
+      {% include "portfolio/_lang_bar.html" with shares=project.language_shares %}
+      {% endif %}
+    </aside>
+  </div>
+
+  <nav class="wrap pager" aria-label="Outros projetos">
+    {% if prev %}<a href="{% url 'project' prev.slug %}">← {{ prev.title }}</a>{% else %}<span></span>{% endif %}
+    {% if next %}<a href="{% url 'project' next.slug %}">{{ next.title }} →</a>{% endif %}
+  </nav>
+</article>
+{% endblock %}
