@@ -1,133 +1,130 @@
 {% extends "base.html" %}
 {% load static %}
+{% block og_image %}<meta property="og:image" content="{{ site_url }}{% static 'img/projetos/esplora-render.jpg' %}">{% endblock %}
 {% block content %}
 
 <section class="hero">
-  <canvas class="stars" aria-hidden="true"></canvas>
   <div class="wrap hero-in">
     <div class="hero-text">
-      <p class="eyebrow mono">{{ profile.headline }}</p>
+      <p class="kicker">{{ profile.headline }}</p>
       <h1>{{ profile.name }}</h1>
-      <p class="lede">{{ profile.intro|linebreaksbr }}</p>
-      <div class="chips">
-        <a class="chip" href="{{ profile.github_url }}" rel="noopener">GitHub</a>
-        {% if profile.linkedin_url %}<a class="chip" href="{{ profile.linkedin_url }}" rel="noopener">LinkedIn</a>{% endif %}
-        {% if profile.lattes_url %}<a class="chip" href="{{ profile.lattes_url }}" rel="noopener">Lattes</a>{% endif %}
-        {% if profile.cv_url %}<a class="chip" href="{% if '://' in profile.cv_url %}{{ profile.cv_url }}{% else %}{% static profile.cv_url %}{% endif %}">Currículo (PDF)</a>{% endif %}
-        <a class="chip chip--accent" href="#contato">Contato</a>
-      </div>
+      <p class="lede">{{ profile.intro }}</p>
+      <p class="links">
+        <a href="#projetos">Ver projetos</a>
+        <a href="{{ profile.github_url }}" rel="noopener">GitHub</a>
+        {% if profile.linkedin_url %}<a href="{{ profile.linkedin_url }}" rel="noopener">LinkedIn</a>{% endif %}
+        {% if profile.lattes_url %}<a href="{{ profile.lattes_url }}" rel="noopener">Lattes</a>{% endif %}
+        {% if profile.cv_url %}<a href="{% if '://' in profile.cv_url %}{{ profile.cv_url }}{% else %}{% static profile.cv_url %}{% endif %}">Currículo (PDF)</a>{% endif %}
+        {% if profile.email %}<a href="mailto:{{ profile.email }}">{{ profile.email }}</a>{% endif %}
+      </p>
     </div>
 
-    <nav class="orbits" aria-label="Projetos em órbita">
-      <svg class="orbit-lines" viewBox="0 0 560 420" preserveAspectRatio="none" aria-hidden="true">
-        <ellipse cx="280" cy="210" rx="128" ry="50"/>
-        <ellipse cx="280" cy="210" rx="198" ry="82"/>
-        <ellipse cx="280" cy="210" rx="270" ry="116"/>
-      </svg>
-      <div class="sun" aria-hidden="true">
-        {% if profile.photo %}<img src="{% static profile.photo %}" alt="">{% else %}<strong>{{ profile.initials }}</strong>{% endif %}
-        <small class="mono">{{ planets|length }} projetos</small>
+    <figure class="orrery">
+      <div class="orbits" aria-label="Mapa dos projetos">
+        <svg class="orbit-lines" viewBox="0 0 560 420" preserveAspectRatio="none" aria-hidden="true">
+          <ellipse cx="280" cy="210" rx="104" ry="64"/>
+          <ellipse cx="280" cy="210" rx="170" ry="108"/>
+          <ellipse cx="280" cy="210" rx="236" ry="152"/>
+        </svg>
+        <div class="sun" aria-hidden="true">{{ profile.initials }}</div>
+        {% for pl in planets %}{% with p=pl.project %}
+        <a class="planet{% if p.featured %} planet--big{% endif %}" href="{% url 'project' p.slug %}"
+           data-orbit="{{ pl.orbit }}" data-angle="{{ pl.angle|stringformat:'s' }}">
+          <span class="planet-dot" aria-hidden="true"></span><span class="planet-name">{{ p.title }}</span>
+        </a>
+        {% endwith %}{% endfor %}
       </div>
-      {% for pl in planets %}{% with p=pl.project %}
-      <a class="planet cat-{{ p.category }}{% if p.featured %} planet--big{% endif %}" href="{% url 'project' p.slug %}"
-         data-orbit="{{ pl.orbit }}" data-angle="{{ pl.angle|stringformat:'s' }}">
-        <span class="planet-body">{% include "portfolio/_cat_icon.html" with cat=p.category %}</span>
-        <span class="planet-label">{{ p.title }}</span>
-      </a>
-      {% endwith %}{% endfor %}
-    </nav>
-  </div>
-</section>
-
-<section class="overview">
-  <div class="wrap">
-    <dl class="stats">
-      <div><dt>projetos</dt><dd>{{ stats.projects }}</dd></div>
-      <div><dt>repositórios</dt><dd>{{ stats.repos }}</dd></div>
-      <div><dt>privados</dt><dd>{{ stats.private }}</dd></div>
-      <div><dt>linguagens</dt><dd>{{ stats.languages }}</dd></div>
-    </dl>
-    {% include "portfolio/_lang_bar.html" with shares=language_mix %}
-    <p class="note mono">Os repositórios privados continuam privados. Aqui aparecem só a descrição, as tecnologias e a proporção de linguagens de cada um.</p>
+      <figcaption>Fig. 1: cada projeto em órbita. Os de dentro são os principais. Clique em um deles para abrir.</figcaption>
+    </figure>
   </div>
 </section>
 
 <section id="projetos" class="section">
   <div class="wrap">
     <header class="section-head">
-      <p class="eyebrow mono">01 · Projetos</p>
-      <h2>Em destaque</h2>
+      <h2>Projetos</h2>
+      <p class="muted">Quase todos os repositórios são privados. Aqui está o que cada projeto faz, como foi feito e em que pé está.</p>
     </header>
-    <div class="featured">
-      {% for p in featured %}{% include "portfolio/_project_card.html" with big=True %}{% endfor %}
-    </div>
+
+    {% for p in featured %}
+    <article class="feature{% if not p.cover %} feature--text{% endif %}">
+      {% if p.cover %}
+      <a class="feature-media" href="{% url 'project' p.slug %}">
+        <img src="{% static p.cover %}" alt="{{ p.title }}" loading="lazy">
+      </a>
+      {% endif %}
+      <div class="feature-body">
+        <p class="meta"><span class="state state-{{ p.status }}">{{ p.get_status_display|lower }}</span> {{ p.period }}{% if p.context %}, {{ p.context }}{% endif %}</p>
+        <h3><a href="{% url 'project' p.slug %}">{{ p.title }}</a></h3>
+        <p class="tagline">{{ p.tagline }}</p>
+        <p>{{ p.summary|linebreaks|striptags|truncatewords:60 }}</p>
+        <p class="stack">{{ p.stack_list|join:", " }}</p>
+        <p class="links small">
+          <a href="{% url 'project' p.slug %}">Ler mais</a>
+          {% if p.demo_url %}<a href="{{ p.demo_url }}" rel="noopener">Site</a>{% endif %}
+          {% if p.download_url %}<a href="{{ p.download_url }}" rel="noopener">Baixar o APK</a>{% endif %}
+          {% for r in p.public_repos %}<a href="{{ r.html_url }}" rel="noopener">Código</a>{% endfor %}
+          {% if not p.public_repos and p.private_count %}<span class="muted">código privado</span>{% endif %}
+        </p>
+      </div>
+    </article>
+    {% endfor %}
 
     {% if others %}
-    <header class="section-head section-head--row">
-      <h2>Outros projetos</h2>
-      <div class="filters" role="group" aria-label="Filtrar por categoria">
-        <button type="button" class="filter is-on" data-filter="*">Todos</button>
-        {% for key, label in categories %}<button type="button" class="filter" data-filter="{{ key }}">{{ label }}</button>{% endfor %}
-      </div>
-    </header>
-    <div class="grid" data-filter-target>
-      {% for p in others %}{% include "portfolio/_project_card.html" %}{% endfor %}
-    </div>
-    <p class="empty mono" hidden>Nenhum outro projeto nesta categoria.</p>
+    <h3 class="list-title">Outros trabalhos</h3>
+    <ul class="worklist">
+      {% for p in others %}
+      <li>
+        <span class="worklist-year">{{ p.period|default:"" }}</span>
+        <div>
+          <a class="worklist-name" href="{% url 'project' p.slug %}">{{ p.title }}</a>
+          <span class="worklist-desc">{{ p.tagline }}</span>
+        </div>
+        <span class="worklist-code">{% if p.public_repos %}<a href="{{ p.public_repos.0.html_url }}" rel="noopener">código</a>{% else %}privado{% endif %}</span>
+      </li>
+      {% endfor %}
+    </ul>
     {% endif %}
   </div>
 </section>
 
-<section id="trajetoria" class="section section--alt">
+<section id="sobre" class="section section--alt">
   <div class="wrap two-col">
     <div>
-      <header class="section-head">
-        <p class="eyebrow mono">02 · Trajetória</p>
-        <h2>Formação e experiência</h2>
-      </header>
+      <h2>Sobre</h2>
+      <p>{{ profile.about }}</p>
       {% for kind, entries in timeline.items %}
-      <h3 class="tl-title mono">{{ kind }}</h3>
-      <ol class="timeline">
+      <h3 class="sub">{{ kind }}</h3>
+      <dl class="timeline">
         {% for e in entries %}
-        <li>
-          <span class="tl-period mono">{{ e.period }}</span>
-          <strong>{{ e.title }}</strong>
-          {% if e.org %}<span class="muted">{{ e.org }}</span>{% endif %}
-          {% if e.description %}<p>{{ e.description }}</p>{% endif %}
-        </li>
+        <dt>{{ e.period }}</dt>
+        <dd><strong>{{ e.title }}</strong>{% if e.org %}<br><span class="muted">{{ e.org }}</span>{% endif %}{% if e.description %}<br>{{ e.description }}{% endif %}</dd>
         {% endfor %}
-      </ol>
+      </dl>
       {% endfor %}
     </div>
     <div>
-      <header class="section-head">
-        <p class="eyebrow mono">03 · Habilidades</p>
-        <h2>Ferramentas do dia a dia</h2>
-      </header>
-      {% if profile.about %}<p class="about">{{ profile.about|linebreaksbr }}</p>{% endif %}
-      {% for g in profile.skill_groups %}
-      <div class="skill-group">
-        <h3 class="mono">{{ g.title }}</h3>
-        <ul class="tags">{% for i in g.items %}<li>{{ i }}</li>{% endfor %}</ul>
-      </div>
-      {% endfor %}
+      <h2>Com o que trabalho</h2>
+      <dl class="skills">
+        {% for g in profile.skill_groups %}
+        <dt>{{ g.title }}</dt>
+        <dd>{{ g.items|join:", " }}</dd>
+        {% endfor %}
+      </dl>
     </div>
   </div>
 </section>
 
-<section id="contato" class="section contact">
-  <div class="wrap">
-    <p class="eyebrow mono">04 · Contato</p>
-    <h2>{{ profile.open_to|default:"Vamos conversar?" }}</h2>
-    <div class="chips">
-      {% if profile.email %}
-        <a class="chip chip--accent" href="mailto:{{ profile.email }}">{{ profile.email }}</a>
-        <button class="chip copy" type="button" data-copy="{{ profile.email }}">Copiar e-mail</button>
-      {% endif %}
-      {% if profile.linkedin_url %}<a class="chip" href="{{ profile.linkedin_url }}" rel="noopener">LinkedIn</a>{% endif %}
-      <a class="chip" href="{{ profile.github_url }}" rel="noopener">GitHub · {{ profile.github_user }}</a>
-      {% if profile.lattes_url %}<a class="chip" href="{{ profile.lattes_url }}" rel="noopener">Lattes</a>{% endif %}
-    </div>
+<section id="contato" class="section">
+  <div class="wrap contact">
+    <h2>Contato</h2>
+    <p>{{ profile.open_to }}</p>
+    <p class="links">
+      {% if profile.email %}<a href="mailto:{{ profile.email }}">{{ profile.email }}</a> <button class="copy" type="button" data-copy="{{ profile.email }}">copiar</button>{% endif %}
+      {% if profile.linkedin_url %}<a href="{{ profile.linkedin_url }}" rel="noopener">LinkedIn</a>{% endif %}
+      <a href="{{ profile.github_url }}" rel="noopener">GitHub</a>
+      {% if profile.lattes_url %}<a href="{{ profile.lattes_url }}" rel="noopener">Lattes</a>{% endif %}
+    </p>
   </div>
 </section>
 {% endblock %}

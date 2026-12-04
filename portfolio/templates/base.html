@@ -3,36 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}{{ profile.name }} · Portfólio{% endblock %}</title>
-  <meta name="description" content="{% block description %}{{ profile.intro|striptags|truncatechars:160 }}{% endblock %}">
-  <meta property="og:title" content="{% block og_title %}{{ profile.name }} · Portfólio{% endblock %}">
+  <title>{% block title %}{{ profile.name }}{% endblock %}</title>
+  <meta name="description" content="{% block description %}{{ profile.intro|truncatechars:160 }}{% endblock %}">
+  <meta property="og:title" content="{% block og_title %}{{ profile.name }}{% endblock %}">
   <meta property="og:description" content="{% block og_description %}{{ profile.headline }}{% endblock %}">
   <meta property="og:type" content="website">
   <meta property="og:url" content="{{ site_url }}{{ request.path }}">
+  {% block og_image %}{% endblock %}
   <link rel="icon" href="{% static 'img/favicon.svg' %}" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{% static 'css/site.css' %}">
-  <script>
-    (function () {
-      var t = localStorage.getItem("theme");
-      if (t) document.documentElement.dataset.theme = t;
-    })();
-  </script>
 </head>
 <body>
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
   <header class="topbar">
     <div class="wrap topbar-in">
-      <a class="brand" href="{% url 'home' %}"><span class="brand-dot" aria-hidden="true"></span>{{ profile.short_name }}</a>
+      <a class="brand" href="{% url 'home' %}">{{ profile.short_name }}</a>
       <nav aria-label="Principal">
         <a href="{% url 'home' %}#projetos">Projetos</a>
-        <a href="{% url 'home' %}#trajetoria">Trajetória</a>
+        <a href="{% url 'home' %}#sobre">Sobre</a>
         <a href="{% url 'home' %}#contato">Contato</a>
-        <button class="theme-toggle" type="button" aria-label="Alternar tema claro/escuro" title="Alternar tema">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg>
-        </button>
       </nav>
     </div>
   </header>
@@ -41,8 +33,8 @@
 
   <footer class="footer">
     <div class="wrap footer-in">
-      <span>{{ profile.name }}{% if profile.location %} · {{ profile.location }}{% endif %} · {{ year }}</span>
-      <span class="mono">Feito com Django · publicado como site estático</span>
+      <span>{{ profile.name }}, {{ year }}</span>
+      <a href="{{ profile.github_url }}" rel="noopener">github.com/{{ profile.github_user }}</a>
     </div>
   </footer>
   <script src="{% static 'js/site.js' %}" defer></script>
