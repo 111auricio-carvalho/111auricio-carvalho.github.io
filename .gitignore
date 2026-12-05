@@ -6,3 +6,6 @@ staticfiles/
 _site/
 .env
 # media/ é versionada: o GitHub Actions guarda aqui só as imagens já publicadas.
+
+# lista pessoal de tarefas, não vai para o repositório público
+PENDENCIAS.md
